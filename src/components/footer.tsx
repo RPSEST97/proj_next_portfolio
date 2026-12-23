@@ -9,8 +9,9 @@ export function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
+      <div className="h-px bg-line/70" />
+      <div className="site-shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground">
           {content.footer.rights} ·{" "}
           <a
             href="mailto:raphatsak13@gmail.com"

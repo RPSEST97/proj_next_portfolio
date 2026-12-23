@@ -19,29 +19,36 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
-        <a href="#top" className="text-sm font-semibold tracking-tight">
+      <div className="h-px bg-line/70" />
+      <div className="site-shell flex items-center justify-between gap-3 py-4 md:gap-4">
+        <a
+          href="#top"
+          className="shrink-0 whitespace-nowrap font-mono text-sm tracking-[0.04em] md:tracking-[0.08em]"
+        >
           {content.hero.name}
         </a>
 
-        <nav className="hidden items-center gap-6 text-sm md:flex" aria-label="Primary">
+        <nav
+          className="hidden items-center gap-6 text-sm md:flex"
+          aria-label="Primary"
+        >
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
-            className="rounded-full border border-border px-3 py-1.5 text-sm md:hidden"
+            className="border border-border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.16em] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((value) => !value)}

@@ -1,14 +1,20 @@
 "use client";
 
+import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import type { TimelineItem } from "@/content/types";
 
 function TimelineList({ items }: { items: TimelineItem[] }) {
   return (
-    <ul className="mt-6 space-y-6">
+    <ul className="mt-6 divide-y divide-border border-y border-border">
       {items.map((item) => (
-        <li key={`${item.org}-${item.dates}`} className="grid gap-1 md:grid-cols-[12rem_1fr]">
-          <p className="text-sm text-muted-foreground">{item.dates}</p>
+        <li
+          key={`${item.org}-${item.dates}`}
+          className="grid gap-2 py-5 md:grid-cols-[18rem_1fr]"
+        >
+          <p className="timeline-date text-sm text-muted-foreground md:whitespace-nowrap">
+            {item.dates}
+          </p>
           <div>
             <p className="font-medium">{item.title}</p>
             <p className="text-sm text-muted-foreground">
@@ -30,10 +36,8 @@ export function ExperienceSection() {
 
   return (
     <section id="experience" className="border-b border-border">
-      <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
-        <h2 className="text-3xl font-semibold tracking-tight">
-          {content.experience.title}
-        </h2>
+      <div className="site-shell py-16 md:py-24">
+        <SectionHeading index="04" title={content.experience.title} />
 
         <h3 className="mt-10 text-xl font-semibold">
           {content.experience.rolesTitle}

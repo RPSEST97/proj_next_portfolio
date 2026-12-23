@@ -7,13 +7,13 @@ export function LanguageToggle() {
 
   return (
     <div
-      className="inline-flex rounded-full border border-border p-0.5"
+      className="inline-flex border border-border"
       role="group"
       aria-label={content.language.label}
     >
       <button
         type="button"
-        className={`rounded-full px-2.5 py-1 text-sm ${
+        className={`px-2.5 py-1 font-mono text-xs tracking-[0.16em] ${
           locale === "en"
             ? "bg-primary text-primary-foreground"
             : "text-muted-foreground hover:text-foreground"
@@ -25,7 +25,7 @@ export function LanguageToggle() {
       </button>
       <button
         type="button"
-        className={`rounded-full px-2.5 py-1 text-sm ${
+        className={`border-l border-border px-2.5 py-1 font-mono text-xs tracking-[0.16em] ${
           locale === "th"
             ? "bg-primary text-primary-foreground"
             : "text-muted-foreground hover:text-foreground"

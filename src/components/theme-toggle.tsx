@@ -22,7 +22,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="rounded-full border border-border px-3 py-1.5 text-sm text-foreground hover:border-accent-text hover:text-accent-text"
+      className="border border-border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-foreground hover:border-accent-text hover:text-accent-text"
       aria-label={actionLabel}
       aria-pressed={isDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}

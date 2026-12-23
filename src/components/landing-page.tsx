@@ -16,7 +16,7 @@ export function LandingPage() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
         {content.skipToContent}
       </a>
