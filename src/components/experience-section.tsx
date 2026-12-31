@@ -1,54 +1,93 @@
 "use client";
 
-import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
-import type { TimelineItem } from "@/content/types";
-
-function TimelineList({ items }: { items: TimelineItem[] }) {
-  return (
-    <ul className="mt-6 divide-y divide-border border-y border-border">
-      {items.map((item) => (
-        <li
-          key={`${item.org}-${item.dates}`}
-          className="grid gap-2 py-5 md:grid-cols-[18rem_1fr]"
-        >
-          <p className="timeline-date text-sm text-muted-foreground md:whitespace-nowrap">
-            {item.dates}
-          </p>
-          <div>
-            <p className="font-medium">{item.title}</p>
-            <p className="text-sm text-muted-foreground">
-              {item.org}
-              {item.place ? ` · ${item.place}` : ""}
-            </p>
-            {item.detail ? (
-              <p className="mt-2 text-sm leading-6">{item.detail}</p>
-            ) : null}
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function ExperienceSection() {
-  const { content } = useLanguage();
+  const { content, showEn, showTh } = useLanguage();
 
   return (
-    <section id="experience" className="border-b border-border">
-      <div className="site-shell py-16 md:py-24">
-        <SectionHeading index="04" title={content.experience.title} />
+    <>
+      <section className="porcelain">
+        <div className="site-shell py-14 md:py-16">
+          {showEn ? <h2 className="section-title">{content.piecesTitle}</h2> : null}
+          <p className="mt-3 text-sm text-[var(--muted)]">
+            {showEn ? content.piecesSub : null}
+            {showEn && showTh ? " · " : null}
+            {showTh ? <span lang="th">{content.piecesTh}</span> : null}
+          </p>
+          <div className="detail-grid mt-8">
+            {content.details.map((item) => (
+              <article key={item.label} className="detail-card">
+                <div className="mb-3 h-0.5 w-8 bg-[#2f5f9a]" />
+                <p className="detail-label">{item.label}</p>
+                <h3 className="font-heading mt-2 text-2xl">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <h3 className="mt-10 text-xl font-semibold">
-          {content.experience.rolesTitle}
-        </h3>
-        <TimelineList items={content.experience.roles} />
+      <section className="porcelain">
+        <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
+          <div className="navy-block">Finema</div>
+          <div>
+            {content.finemaRole.map((line) => (
+              <p key={line} className="font-heading text-2xl leading-tight">
+                {line}
+              </p>
+            ))}
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+              {content.finemaDetail}
+            </p>
+            {showTh ? (
+              <p className="mt-2 text-sm thai" lang="th">
+                {content.finemaPlace}
+              </p>
+            ) : null}
+          </div>
+        </div>
+        <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
+          <div>
+            {content.houseRole.map((line) => (
+              <p key={line} className="font-heading text-2xl leading-tight">
+                {line}
+              </p>
+            ))}
+            <p className="mt-3 text-sm text-[var(--muted)]">{content.houseDetail}</p>
+            {showTh ? (
+              <p className="mt-2 text-sm thai" lang="th">
+                {content.housePlace}
+              </p>
+            ) : null}
+          </div>
+          <div className="navy-block">House of Dev</div>
+        </div>
+      </section>
 
-        <h3 className="mt-12 text-xl font-semibold">
-          {content.experience.educationTitle}
-        </h3>
-        <TimelineList items={content.experience.education} />
-      </div>
-    </section>
+      <section className="porcelain" id="experience">
+        <div className="site-shell py-14 md:py-16">
+          {showEn ? (
+            <h2 className="section-title">{content.experienceTitle}</h2>
+          ) : null}
+          {showTh ? (
+            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
+              {content.experienceTh}
+            </p>
+          ) : null}
+          <div className="mt-8">
+            {content.experience.map((row) => (
+              <div key={row.name} className="experience-row">
+                <h3 className="font-semibold">{row.name}</h3>
+                <p className="text-sm leading-6 text-[var(--muted)]">{row.detail}</p>
+                <p className="text-sm text-[#2f5f9a]">{row.years}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

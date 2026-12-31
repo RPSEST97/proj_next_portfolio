@@ -1,6 +1,6 @@
-# Pon Sriwat portfolio
+# Raphatsak Sriwatanaworachai
 
-Personal landing page for Pon Sriwat, Full-Stack Engineer and UX Designer.
+Static bilingual portfolio sample. Porcelain theme, December 2026.
 
 ## Run locally
 
@@ -27,7 +27,8 @@ Personal landing page for Pon Sriwat, Full-Stack Engineer and UX Designer.
 
 ## Where the code lives
 
-- `src/content/` — English and Thai copy
+- `src/content/` — page copy
 - `src/components/` — page sections, header, and footer
 - `src/components/providers/` — theme and language state
 - `src/app/` — Next.js layout, page, and styles
+- `public/images/` — portrait and porcelain pattern

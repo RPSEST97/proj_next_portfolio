@@ -1,34 +1,111 @@
 "use client";
 
-import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 
-export function AboutSection() {
-  const { content } = useLanguage();
+function Placeholder({ label }: { label: string }) {
+  const { content, showTh } = useLanguage();
 
   return (
-    <section id="about" className="border-b border-border">
-      <div className="site-shell py-16 md:py-24">
-        <SectionHeading index="03" title={content.about.title} />
-        <p className="mt-8 max-w-3xl leading-8">{content.about.bio}</p>
-
-        <h3 className="mt-12 text-xl font-semibold">
-          {content.about.timelineTitle}
-        </h3>
-        <ol className="mt-6 space-y-5">
-          {content.about.timeline.map((item, index) => (
-            <li key={item.label} className="grid gap-2 border-l border-line pl-4 md:grid-cols-[3rem_1fr]">
-              <p className="font-mono text-xs tracking-[0.18em] text-accent-text">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <div>
-                <p className="font-medium">{item.label}</p>
-                <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <figure>
+      <div className="placeholder-card">
+        <div>
+          <p>{content.replaceImage}</p>
+          <p className="mt-1 text-sm">{label}</p>
+        </div>
       </div>
-    </section>
+      <figcaption className="caption">
+        {content.porcelainCaption}
+        {showTh ? (
+          <>
+            {" · "}
+            <span lang="th">{content.porcelainCaptionTh}</span>
+          </>
+        ) : null}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function AboutSection() {
+  const { content, showEn, showTh } = useLanguage();
+
+  return (
+    <>
+      <section className="porcelain" id="about">
+        <div className="site-shell py-14 text-center md:py-16">
+          {showEn ? <h2 className="section-title">{content.aboutTitle}</h2> : null}
+          {showTh ? (
+            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
+              {content.aboutTh}
+            </p>
+          ) : null}
+          <p className="mt-4 text-xs tracking-[0.16em] text-[#2f5f9a]">
+            {content.aboutMeta}
+          </p>
+          {showEn ? (
+            <p className="mx-auto mt-5 max-w-3xl text-sm leading-7 md:text-base">
+              {content.aboutEn}
+            </p>
+          ) : null}
+          {showTh ? (
+            <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 thai" lang="th">
+              {content.aboutBioTh}
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="navy-band">
+        <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-16">
+          <div>
+            {showEn
+              ? content.bangkokTitle.map((line) => (
+                  <h2 key={line} className="section-title">
+                    {line}
+                  </h2>
+                ))
+              : null}
+            {showTh ? (
+              <p className="mt-4 thai" lang="th">
+                {content.bangkokTh}
+              </p>
+            ) : null}
+          </div>
+          <Placeholder label={content.splitPlaceholder} />
+        </div>
+      </section>
+
+      <section className="porcelain">
+        <div className="site-shell grid gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
+          <div>
+            <p className="cover-label">
+              {content.coversLabel}
+              {showTh ? (
+                <>
+                  {" · "}
+                  <span lang="th">{content.coversLabelTh}</span>
+                </>
+              ) : null}
+            </p>
+            <div className="mt-4">
+              {content.covers.map((item) => (
+                <article key={item.title} className="cover-item">
+                  <h3 className="font-heading text-2xl">{item.title}</h3>
+                  {showEn ? (
+                    <p className="mt-1 text-sm text-[var(--muted)]">{item.detail}</p>
+                  ) : null}
+                  {showTh ? (
+                    <p className="mt-1 text-sm thai" lang="th">
+                      {item.th}
+                    </p>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+          <Placeholder label={content.coveragePlaceholder} />
+        </div>
+      </section>
+    </>
   );
 }

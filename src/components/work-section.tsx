@@ -1,69 +1,56 @@
 "use client";
 
-import { SectionHeading } from "@/components/section-heading";
+import { useState } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
+import type { WorkFilter } from "@/content";
 
 export function WorkSection() {
-  const { content } = useLanguage();
+  const { content, showEn, showTh } = useLanguage();
+  const [filter, setFilter] = useState<WorkFilter>("all");
+
+  const projects = content.projects.filter(
+    (project) => filter === "all" || project.filter === filter,
+  );
 
   return (
-    <section id="work" className="border-b border-border">
-      <div className="site-shell py-16 md:py-24">
-        <SectionHeading
-          index="01"
-          title={content.work.title}
-          intro={content.work.intro}
-        />
+    <section className="porcelain" id="work">
+      <div className="site-shell py-14 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            {showEn ? <h2 className="section-title">{content.workTitle}</h2> : null}
+            {showTh ? (
+              <p className={showEn ? "section-th" : "section-title thai"} lang="th">
+                {content.workTh}
+              </p>
+            ) : null}
+          </div>
+          <div className="filter-row flex flex-wrap gap-4">
+            {content.filters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={filter === item.id}
+                className={filter === item.id ? "underline" : undefined}
+                onClick={() => setFilter(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-        <div className="mt-10 grid gap-5">
-          {content.projects.map((project, index) => (
-            <article key={project.id} className="panel relative overflow-hidden">
-              <div className="absolute inset-y-0 left-0 w-1 bg-line" />
-              <div className="p-6 pl-7 md:p-8 md:pl-9">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="mono-label">{project.meta}</p>
-                  <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
+        <div className="work-grid mt-8">
+          {projects.map((project) => (
+            <article key={project.id} className="work-card">
+              <div className={`work-face ${project.tone}`}>{project.title}</div>
+              <div className="work-body">
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <h3>{project.title}</h3>
+                  <p className="text-[var(--muted)]">{project.meta}</p>
                 </div>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{project.role}</p>
-                <p className="mt-4 max-w-3xl leading-7">{project.description}</p>
-                <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                  {project.details.map((detail) => (
-                    <li key={detail} className="flex gap-3">
-                      <span className="mt-2 h-px w-4 shrink-0 bg-line" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {project.tools.map((tool) => (
-                    <li
-                      key={tool}
-                      className="border border-border px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em]"
-                    >
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
-                {project.links?.length ? (
-                  <p className="mt-5 text-sm">
-                    {project.links.map((link) => (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        className="font-mono text-accent-text underline-offset-4 hover:underline"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {link.label}
-                      </a>
-                    ))}
-                  </p>
-                ) : null}
+                <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  {project.description}
+                </p>
               </div>
             </article>
           ))}

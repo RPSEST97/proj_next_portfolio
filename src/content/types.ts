@@ -1,103 +1,112 @@
-export type Locale = "en" | "th";
+export type Locale = "both" | "en" | "th";
 
-export type NavItem = {
-  href: string;
-  label: string;
-};
+export type WorkFilter = "all" | "ux" | "fullstack";
 
-export type WorkItem = {
+export type WorkCard = {
   id: string;
   title: string;
   meta: string;
-  role: string;
   description: string;
-  details: string[];
-  tools: string[];
-  links?: { label: string; href: string }[];
+  filter: Exclude<WorkFilter, "all">;
+  tone: "aura" | "finema" | "verscan" | "bluuu";
+};
+
+export type DetailCard = {
+  label: string;
+  title: string;
+  description: string;
 };
 
 export type ProcessStep = {
+  number: string;
   title: string;
   detail: string;
+  th: string;
 };
 
-export type SkillGroup = {
+export type SkillCard = {
+  label: string;
   title: string;
-  items: string[];
+  description: string;
 };
 
-export type TimelineItem = {
+export type CoverItem = {
   title: string;
-  org: string;
-  place?: string;
-  dates: string;
-  detail?: string;
+  detail: string;
+  th: string;
 };
 
-export type SiteContent = {
-  localeName: string;
+export type ExperienceRow = {
+  name: string;
+  detail: string;
+  years: string;
+};
+
+export type DraftContent = {
   skipToContent: string;
-  menuOpen: string;
-  menuClose: string;
-  nav: {
-    work: string;
-    process: string;
-    about: string;
-    experience: string;
-    contact: string;
-  };
-  theme: {
-    light: string;
-    dark: string;
-    switchToLight: string;
-    switchToDark: string;
-  };
-  language: {
-    label: string;
-    en: string;
-    th: string;
-  };
-  hero: {
-    name: string;
-    headline: string;
-    subhead: string;
-    location: string;
-    workCta: string;
-    contactCta: string;
-  };
-  work: {
-    title: string;
-    intro: string;
-  };
-  projects: WorkItem[];
-  process: {
-    title: string;
-    intro: string;
-    steps: ProcessStep[];
-    skillsTitle: string;
-    skills: SkillGroup[];
-  };
-  about: {
-    title: string;
-    bio: string;
-    timelineTitle: string;
-    timeline: { label: string; detail: string }[];
-  };
-  experience: {
-    title: string;
-    rolesTitle: string;
-    educationTitle: string;
-    roles: TimelineItem[];
-    education: TimelineItem[];
-  };
-  contact: {
-    title: string;
-    intro: string;
-    emailLabel: string;
-    locationLabel: string;
-    location: string;
-  };
-  footer: {
-    rights: string;
-  };
+  menu: string;
+  close: string;
+  workLink: string;
+  contactLink: string;
+  languageLabel: string;
+  themeLight: string;
+  themeDark: string;
+  switchToLight: string;
+  switchToDark: string;
+  heroName: string;
+  heroLine: string;
+  delivery: string[];
+  introEn: string;
+  introTh: string[];
+  processTitle: string;
+  processTh: string;
+  steps: ProcessStep[];
+  researchTitle: string;
+  researchLine: string;
+  researchSub: string;
+  researchTh: string;
+  skills: SkillCard[];
+  workTitle: string;
+  workTh: string;
+  filters: { id: WorkFilter; label: string }[];
+  projects: WorkCard[];
+  aboutTitle: string;
+  aboutTh: string;
+  aboutMeta: string;
+  aboutEn: string;
+  aboutBioTh: string;
+  bangkokTitle: string[];
+  bangkokTh: string;
+  splitPlaceholder: string;
+  porcelainCaption: string;
+  porcelainCaptionTh: string;
+  coversLabel: string;
+  coversLabelTh: string;
+  covers: CoverItem[];
+  coveragePlaceholder: string;
+  piecesTitle: string;
+  piecesSub: string;
+  piecesTh: string;
+  details: DetailCard[];
+  finemaRole: string[];
+  finemaDetail: string;
+  finemaPlace: string;
+  houseRole: string[];
+  houseDetail: string;
+  housePlace: string;
+  experienceTitle: string;
+  experienceTh: string;
+  experience: ExperienceRow[];
+  contactTitle: string;
+  contactTh: string;
+  contactLocation: string;
+  email: string;
+  alias: string;
+  aliasTh: string;
+  contactPlaceholder: string;
+  footerWrite: string;
+  footerName: string[];
+  footerColumns: { title: string; items: string[] }[];
+  footerNote: string;
+  replaceImage: string;
 };

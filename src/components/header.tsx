@@ -1,77 +1,59 @@
 "use client";
 
 import { useState } from "react";
-import { LanguageToggle } from "@/components/language-toggle";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { useLanguage } from "@/components/providers/language-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
-  const { content } = useLanguage();
+  const { content, cycleLocale, locale } = useLanguage();
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: "#work", label: content.nav.work },
-    { href: "#process", label: content.nav.process },
-    { href: "#about", label: content.nav.about },
-    { href: "#experience", label: content.nav.experience },
-    { href: "#contact", label: content.nav.contact },
+    { href: "#process", label: content.processTitle },
+    { href: "#work", label: content.workTitle },
+    { href: "#about", label: content.aboutTitle },
+    { href: "#experience", label: content.experienceTitle },
+    { href: "#contact", label: content.contactTitle },
   ];
 
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-      <div className="h-px bg-line/70" />
-      <div className="site-shell flex items-center justify-between gap-3 py-4 md:gap-4">
-        <a
-          href="#top"
-          className="shrink-0 whitespace-nowrap font-mono text-sm tracking-[0.04em] md:tracking-[0.08em]"
-        >
-          {content.hero.name}
-        </a>
-
-        <nav
-          className="hidden items-center gap-6 text-sm md:flex"
-          aria-label="Primary"
-        >
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
+    <header className="relative z-20">
+      <div className="site-shell flex items-center justify-between gap-4 py-5 text-[0.82rem] tracking-[0.04em]">
+        <div className="flex items-center gap-3">
           <button
             type="button"
-            className="border border-border px-3 py-1.5 font-mono text-xs uppercase tracking-[0.16em] md:hidden"
+            className="rounded-full border border-[#1c3558]/70 px-3 py-1 text-[0.72rem] tracking-[0.14em]"
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            aria-controls="site-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            {open ? content.menuClose : content.menuOpen}
+            {open ? content.close : content.menu}
           </button>
+          <a href="#work">{content.workLink}</a>
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            className="tracking-[0.04em]"
+            aria-label={`Language, currently ${locale}`}
+            onClick={cycleLocale}
+          >
+            {content.languageLabel}
+          </button>
+          <ThemeToggle />
+          <a href="#contact">{content.contactLink}</a>
         </div>
       </div>
-
       {open ? (
         <nav
-          id="mobile-nav"
-          className="border-t border-border px-6 py-4 md:hidden"
+          id="site-menu"
+          className="site-shell pb-4 text-sm"
           aria-label="Primary"
         >
-          <ul className="space-y-3 text-sm">
+          <ul className="flex flex-col gap-2">
             {links.map((link) => (
               <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="block text-muted-foreground hover:text-foreground"
-                  onClick={() => setOpen(false)}
-                >
+                <a href={link.href} onClick={() => setOpen(false)}>
                   {link.label}
                 </a>
               </li>

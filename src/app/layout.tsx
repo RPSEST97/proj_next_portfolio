@@ -1,30 +1,49 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Noto_Sans_Thai } from "next/font/google";
+import {
+  Cinzel_Decorative,
+  Cormorant_Garamond,
+  Great_Vibes,
+  Noto_Serif_Thai,
+  Source_Serif_4,
+} from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/header";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Cinzel_Decorative({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const serif = Cormorant_Garamond({
+  variable: "--font-serif",
   subsets: ["latin"],
-});
-
-const notoSansThai = Noto_Sans_Thai({
-  variable: "--font-noto-thai",
-  subsets: ["thai", "latin"],
   weight: ["400", "500", "600", "700"],
 });
 
+const script = Great_Vibes({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const body = Source_Serif_4({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+});
+
+const thai = Noto_Serif_Thai({
+  variable: "--font-thai",
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600"],
+});
+
 export const metadata: Metadata = {
-  title: "Pon Sriwat — Full-Stack Engineer & UX Designer",
+  title: "Raphatsak Sriwatanaworachai",
   description:
-    "Full-Stack Engineer and UX Designer based in Bangkok. Vue/React, GoLang, and MSc-grounded UX Design.",
+    "Design sample for a bilingual portfolio. Full-stack engineering and UX design, based in Bangkok.",
 };
 
 export default function RootLayout({
@@ -35,18 +54,15 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${notoSansThai.variable} antialiased`}
+        className={`${display.variable} ${serif.variable} ${script.variable} ${body.variable} ${thai.variable}`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
-          <LanguageProvider>
-            <Header />
-            {children}
-          </LanguageProvider>
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

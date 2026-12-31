@@ -1,38 +1,48 @@
 "use client";
 
-import { SectionHeading } from "@/components/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function ContactSection() {
-  const { content } = useLanguage();
-  const email = "raphatsak13@gmail.com";
+  const { content, showEn, showTh } = useLanguage();
 
   return (
-    <section id="contact">
-      <div className="site-shell py-16 md:py-24">
-        <SectionHeading
-          index="05"
-          title={content.contact.title}
-          intro={content.contact.intro}
-        />
-
-        <dl className="panel mt-8 grid gap-6 p-6 md:grid-cols-2 md:p-8">
-          <div>
-            <dt className="mono-label">{content.contact.emailLabel}</dt>
-            <dd className="mt-2">
-              <a
-                href={`mailto:${email}`}
-                className="text-lg text-accent-text underline-offset-4 hover:underline"
-              >
-                {email}
-              </a>
-            </dd>
+    <section className="porcelain" id="contact">
+      <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
+        <div>
+          {showEn ? <h2 className="section-title">{content.contactTitle}</h2> : null}
+          {showTh ? (
+            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
+              {content.contactTh}
+            </p>
+          ) : null}
+          <p className="mt-4 text-[var(--muted)]">{content.contactLocation}</p>
+          <p className="font-heading mt-2 text-3xl">
+            <a href={`mailto:${content.email}`}>{content.email}</a>
+          </p>
+          {showEn ? <p className="mt-3 text-sm text-[var(--muted)]">{content.alias}</p> : null}
+          {showTh ? (
+            <p className="mt-2 text-sm thai" lang="th">
+              {content.aliasTh}
+            </p>
+          ) : null}
+        </div>
+        <figure>
+          <div className="placeholder-card">
+            <div>
+              <p>{content.replaceImage}</p>
+              <p className="mt-1 text-sm">{content.contactPlaceholder}</p>
+            </div>
           </div>
-          <div>
-            <dt className="mono-label">{content.contact.locationLabel}</dt>
-            <dd className="mt-2 text-lg">{content.contact.location}</dd>
-          </div>
-        </dl>
+          <figcaption className="caption">
+            {content.porcelainCaption}
+            {showTh ? (
+              <>
+                {" · "}
+                <span lang="th">{content.porcelainCaptionTh}</span>
+              </>
+            ) : null}
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
