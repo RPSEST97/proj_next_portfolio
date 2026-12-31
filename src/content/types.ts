@@ -1,0 +1,112 @@
+export type Locale = "both" | "en" | "th";
+
+export type WorkFilter = "all" | "ux" | "fullstack";
+
+export type WorkCard = {
+  id: string;
+  title: string;
+  meta: string;
+  description: string;
+  filter: Exclude<WorkFilter, "all">;
+  tone: "aura" | "finema" | "verscan" | "bluuu";
+};
+
+export type DetailCard = {
+  label: string;
+  title: string;
+  description: string;
+};
+
+export type ProcessStep = {
+  number: string;
+  title: string;
+  detail: string;
+  th: string;
+};
+
+export type SkillCard = {
+  label: string;
+  title: string;
+  description: string;
+};
+
+export type CoverItem = {
+  title: string;
+  detail: string;
+  th: string;
+};
+
+export type ExperienceRow = {
+  name: string;
+  detail: string;
+  years: string;
+};
+
+export type DraftContent = {
+  skipToContent: string;
+  menu: string;
+  close: string;
+  workLink: string;
+  contactLink: string;
+  languageLabel: string;
+  themeLight: string;
+  themeDark: string;
+  switchToLight: string;
+  switchToDark: string;
+  heroName: string;
+  heroLine: string;
+  delivery: string[];
+  introEn: string;
+  introTh: string[];
+  processTitle: string;
+  processTh: string;
+  steps: ProcessStep[];
+  researchTitle: string;
+  researchLine: string;
+  researchSub: string;
+  researchTh: string;
+  skills: SkillCard[];
+  workTitle: string;
+  workTh: string;
+  filters: { id: WorkFilter; label: string }[];
+  projects: WorkCard[];
+  aboutTitle: string;
+  aboutTh: string;
+  aboutMeta: string;
+  aboutEn: string;
+  aboutBioTh: string;
+  bangkokTitle: string[];
+  bangkokTh: string;
+  splitPlaceholder: string;
+  porcelainCaption: string;
+  porcelainCaptionTh: string;
+  coversLabel: string;
+  coversLabelTh: string;
+  covers: CoverItem[];
+  coveragePlaceholder: string;
+  piecesTitle: string;
+  piecesSub: string;
+  piecesTh: string;
+  details: DetailCard[];
+  finemaRole: string[];
+  finemaDetail: string;
+  finemaPlace: string;
+  houseRole: string[];
+  houseDetail: string;
+  housePlace: string;
+  experienceTitle: string;
+  experienceTh: string;
+  experience: ExperienceRow[];
+  contactTitle: string;
+  contactTh: string;
+  contactLocation: string;
+  email: string;
+  alias: string;
+  aliasTh: string;
+  contactPlaceholder: string;
+  footerWrite: string;
+  footerName: string[];
+  footerColumns: { title: string; items: string[] }[];
+  footerNote: string;
+  replaceImage: string;
+};
