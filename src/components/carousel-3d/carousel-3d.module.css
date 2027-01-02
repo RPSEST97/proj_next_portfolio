@@ -107,6 +107,13 @@
   -webkit-touch-callout: none;
 }
 
+/* Repeated on the 3D layers, where some browsers do not inherit it from the stage. */
+.viewport,
+.slot,
+.card {
+  touch-action: pan-y pinch-zoom;
+}
+
 .stage[data-movable="true"] {
   cursor: grab;
 }
