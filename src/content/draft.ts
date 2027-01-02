@@ -97,7 +97,7 @@ export const draft: DraftContent = {
       title: "Aura",
       meta: "2025",
       description:
-        "MSc UX exploration of AI music and visuals for well-being. Survey of 26 young adults.",
+        "A compact, iPod-like music player with built-in AI and internet access. It senses your emotions, picks the next song from your playlist, and projects holograms so you can see and hear music anytime, anywhere.",
       filter: "ux",
       href: "https://youtu.be/zdcPcpfoIrw",
       image: {
@@ -114,7 +114,7 @@ export const draft: DraftContent = {
       title: "Finema",
       meta: "2022–23",
       description:
-        "B2B FinTech dashboard in Vue 3 and GoLang, with role-based access.",
+        "Finema builds privacy-preserving digital identity, verification, and trust infrastructure, helping governments and businesses deliver secure, seamless digital services.",
       filter: "fullstack",
       image: {
         src: "/images/work/finema.webp",
@@ -129,7 +129,8 @@ export const draft: DraftContent = {
       href: "https://www.verscan.com/",
       title: "Verscan",
       meta: "House of Dev",
-      description: "Asset platform. Vue.js, Node.js, PostgreSQL.",
+      description: 
+        "An asset management web app that records each asset's purchase date, condition, location, and end-of-life status, so staff can update values for year-end valuation.",
       filter: "fullstack",
       image: {
         src: "/images/work/verscan.webp",
@@ -145,7 +146,7 @@ export const draft: DraftContent = {
       title: "Bluuu",
       meta: "House of Dev",
       description:
-        "Matching and booking with bilingual login, payments, and LINE alerts.",
+        "A platform that connects customers who need a housekeeper with available housekeepers, handling search and matching to bring both sides together.",
       filter: "fullstack",
       image: {
         src: "/images/work/bluuu.webp",
@@ -161,7 +162,7 @@ export const draft: DraftContent = {
       title: "CDIO 2021",
       meta: "2021",
       description:
-        "Website for the 17th International CDIO Conference on engineering education, hosted online by Chulalongkorn University and RMUTT.",
+        "The website for the 2021 international CDIO conference on engineering education, hosted at Chulalongkorn University in Thailand, sharing conference information and news.",
       filter: "fullstack",
       image: {
         src: "/images/work/cdio2021.webp",
