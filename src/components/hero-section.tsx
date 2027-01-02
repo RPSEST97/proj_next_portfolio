@@ -4,7 +4,7 @@ import { HeroPortrait } from "@/components/hero-portrait";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function HeroSection() {
-  const { content, showEn, showTh } = useLanguage();
+  const { content } = useLanguage();
 
   return (
     <>
@@ -21,7 +21,7 @@ export function HeroSection() {
         <div className="hero-stage">
           <HeroPortrait
             still={content.heroStill}
-            video={content.heroVideo}
+            animation={content.heroAnimation}
             alt="Raphatsak Sriwatanaworachai"
           />
           <p className="hero-line">{content.heroLine}</p>
@@ -39,14 +39,7 @@ export function HeroSection() {
       </section>
       <section className="porcelain">
         <div className="intro-copy">
-          {showEn ? <p>{content.introEn}</p> : null}
-          {showTh
-            ? content.introTh.map((line) => (
-                <p key={line} className="intro-th" lang="th">
-                  {line}
-                </p>
-              ))
-            : null}
+          <p>{content.intro}</p>
         </div>
       </section>
     </>

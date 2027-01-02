@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
+import { LanguageToggle } from "@/components/language-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
@@ -38,7 +39,7 @@ export function Header() {
         <a className="header-mark" href="#top">
           {content.heroName}
         </a>
-        <nav className="header-nav" aria-label="Primary">
+        <nav className="header-nav" aria-label={content.navLabel}>
           {links.map((link) => (
             <a key={link.href} href={link.href}>
               {link.label}
@@ -47,6 +48,7 @@ export function Header() {
         </nav>
         <div className="header-actions">
           <ThemeToggle />
+          <LanguageToggle />
           <button
             type="button"
             className="header-menu-btn"
@@ -68,7 +70,7 @@ export function Header() {
         id="site-menu"
         ref={dialogRef}
         className="menu-overlay"
-        aria-label="Menu"
+        aria-label={content.menu}
         tabIndex={-1}
         onClose={() => setOpen(false)}
       >
@@ -83,7 +85,7 @@ export function Header() {
             </span>
           </button>
         </div>
-        <nav className="menu-nav" aria-label="Primary">
+        <nav className="menu-nav" aria-label={content.navLabel}>
           <ul>
             {links.map((link, index) => (
               <li key={link.href}>

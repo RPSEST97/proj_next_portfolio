@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./fonts.css";
+import "./fonts-thai.css";
 import "./globals.css";
+import { localeBootScript } from "@/components/providers/locale-boot";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
@@ -17,6 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: localeBootScript }} />
+      </head>
       <body>
         <ThemeProvider
           attribute="class"

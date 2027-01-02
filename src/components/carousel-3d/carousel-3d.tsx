@@ -15,7 +15,24 @@ export type Carousel3DItem = {
   image?: { src: string; alt: string; width: number; height: number; position?: string };
 };
 
+type A11yCopy = {
+  role: string;
+  slideRole: string;
+  hint: string;
+  of: string;
+  newTab: string;
+};
+
+const defaultA11y: A11yCopy = {
+  role: "carousel",
+  slideRole: "slide",
+  hint: "Use the left and right arrow keys to browse.",
+  of: "of",
+  newTab: "opens in a new tab",
+};
+
 type Props = {
+  a11y?: A11yCopy;
   items: Carousel3DItem[];
   label: string;
   actionLabel?: string;
@@ -105,6 +122,7 @@ function Carousel({
   actionLabel = "View Case",
   previousLabel = "Previous slide",
   nextLabel = "Next slide",
+  a11y = defaultA11y,
   wheelDriven = true,
   autoplay = 6000,
 }: Props) {
@@ -437,7 +455,7 @@ function Carousel({
       className={styles.root}
       style={{ "--c3-radius": radiusOf(slots).toFixed(4) } as CSSProperties}
       role="region"
-      aria-roledescription="carousel"
+      aria-roledescription={a11y.role}
       aria-label={label}
       onKeyDown={onKeyDown}
     >
@@ -449,7 +467,7 @@ function Carousel({
           data-movable={canMove}
           tabIndex={canMove ? 0 : -1}
           role="group"
-          aria-label={canMove ? `${label}. Use the left and right arrow keys to browse.` : label}
+          aria-label={canMove ? `${label}. ${a11y.hint}` : label}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
@@ -516,8 +534,8 @@ function Carousel({
                   className={styles.caption}
                   data-active={isActive}
                   role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${count}: ${item.title}`}
+                  aria-roledescription={a11y.slideRole}
+                  aria-label={`${index + 1} ${a11y.of} ${count}: ${item.title}`}
                   aria-hidden={!isActive}
                   inert={!isActive}
                 >
@@ -536,7 +554,7 @@ function Carousel({
                       target="_blank"
                       rel="noopener noreferrer"
                       draggable={false}
-                      aria-label={`${actionLabel}: ${item.title} (opens in a new tab)`}
+                      aria-label={`${actionLabel}: ${item.title} (${a11y.newTab})`}
                     >
                       {actionLabel}
                       <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
@@ -551,7 +569,7 @@ function Carousel({
         </div>
 
         <p className="sr-only" aria-live="polite" aria-atomic="true">
-          {`${current.title}, ${active + 1} of ${count}`}
+          {`${current.title}, ${active + 1} ${a11y.of} ${count}`}
         </p>
 
         <div className={styles.controls}>

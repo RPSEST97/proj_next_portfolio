@@ -100,10 +100,6 @@ body {
   font-family: var(--font-script), cursive;
 }
 
-.thai {
-  font-family: var(--font-thai), var(--font-body), serif;
-}
-
 .site-shell {
   width: min(1120px, calc(100% - 3rem));
   margin-inline: auto;
@@ -170,7 +166,7 @@ html:not(.dark) .hero-shell {
   z-index: 1;
   width: min(760px, 84vw, max(460px, 72svh));
   margin-inline: auto;
-  /* On the wrapper so the still, video, and canvas share one grade. */
+  /* One grade for the still and the animation. */
   filter: brightness(0.97) saturate(0.95) drop-shadow(0 0 10px rgb(255 255 255 / 0.7)) drop-shadow(0 10px 24px rgb(22 52 92 / 0.14));
 }
 
@@ -201,30 +197,7 @@ html:not(.dark) .hero-shell {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.hero-portrait video,
-.hero-portrait canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom;
-}
-
-.hero-portrait video:not(.hero-packed-source),
-.hero-portrait canvas {
-  opacity: 0;
-}
-
-.hero-portrait[data-playing] img {
-  opacity: 0;
-}
-
-.hero-portrait[data-playing] video:not(.hero-packed-source),
-.hero-portrait[data-playing] canvas {
-  opacity: 1;
+  aspect-ratio: 832 / 716;
 }
 
 .hero-line {
@@ -264,14 +237,6 @@ html:not(.dark) .hero-line {
   color: var(--foreground);
 }
 
-.intro-th {
-  margin-top: 0.85rem;
-  font-family: var(--font-thai), serif;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
 .navy-band {
   background: var(--navy);
   color: #f4f7fb;
@@ -282,17 +247,6 @@ html:not(.dark) .hero-line {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 500;
   line-height: 1.05;
-}
-
-.section-th {
-  margin-top: 0.35rem;
-  font-family: var(--font-thai), serif;
-  color: var(--muted);
-}
-
-.navy-band .section-th,
-.navy-band .intro-th {
-  color: #c5d0e0;
 }
 
 .process-section {
@@ -367,12 +321,6 @@ html:not(.dark) .hero-line {
   letter-spacing: 0.01em;
 }
 
-.process-title.thai {
-  font-family: var(--font-thai), serif;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
 .process-title-accent {
   display: inline-block;
   padding-inline: 0.08em 0.12em;
@@ -395,12 +343,6 @@ html:not(.dark) .hero-line {
 
 .process-ornament circle {
   fill: var(--p-cobalt);
-}
-
-.process-th {
-  margin-top: 0.75rem;
-  font-size: 1.2rem;
-  color: var(--p-cobalt);
 }
 
 .step-grid {
@@ -490,11 +432,6 @@ html:not(.dark) .hero-line {
   line-height: 1.5;
   color: var(--p-text);
   text-wrap: balance;
-}
-
-.step-th {
-  margin-top: 0.2rem;
-  font-size: 0.9rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1079,28 +1016,11 @@ html:has(.menu-overlay[open]) {
   opacity: 0.7;
 }
 
-.menu-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
 .menu-label {
   font-family: var(--font-serif), var(--font-thai), serif;
   font-size: clamp(1.9rem, 5vw, 3.1rem);
   font-weight: 500;
   line-height: 1.1;
-}
-
-.menu-label.thai {
-  font-family: var(--font-thai), serif;
-  font-size: clamp(1.5rem, 3.6vw, 2.3rem);
-  line-height: 1.4;
-}
-
-.menu-th {
-  font-size: 0.95rem;
-  opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1340,11 +1260,186 @@ html:has(.menu-overlay[open]) {
   }
 }
 
-/* Kept in the page so Safari keeps decoding it for the canvas. */
-.hero-portrait .hero-packed-source {
-  inset: auto auto 0 0;
-  width: 2px;
-  height: 2px;
-  opacity: 0.01;
-  pointer-events: none;
+/* Language switcher */
+.lang-toggle {
+  gap: 0.4rem;
+  min-height: 2.1rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--h-edge);
+  border-radius: 999px;
+  font-family: var(--font-body), serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.lang-toggle svg {
+  flex: none;
+}
+
+.lang-toggle span {
+  min-width: 1.7em;
+  text-align: center;
+}
+
+.lang-toggle:hover {
+  border-color: var(--h-ink);
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  .header-bar {
+    gap: 0.75rem;
+    padding-inline: 1.25rem;
+  }
+
+  .header-nav {
+    gap: 0.8rem;
+  }
+
+  .header-nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  .header-actions {
+    gap: 0.1rem;
+  }
+
+  .header-btn:not(.lang-toggle) {
+    padding-inline: 0.45rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-bar {
+    gap: 0.5rem;
+    padding-inline: 0.85rem;
+  }
+
+  .header-mark {
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+  }
+
+  .header-actions {
+    gap: 0.15rem;
+  }
+
+  .header-btn:not(.lang-toggle) {
+    padding-inline: 0.45rem;
+    letter-spacing: 0.08em;
+  }
+
+  .lang-toggle {
+    gap: 0.3rem;
+    padding-inline: 0.55rem;
+  }
+
+  .header-menu-btn {
+    width: 2.25rem;
+  }
+}
+
+/* Thai typography */
+html[data-locale-pending] body > :is(header, main, footer) {
+  visibility: hidden;
+}
+
+html[lang="th"] body {
+  font-family: var(--font-thai);
+}
+
+html[lang="th"] :is(.font-heading, .section-title, .intro-copy, .process-title, .process-title-accent, .step-title, .work-heading, .menu-label, .hero-line) {
+  font-family: var(--font-thai);
+}
+
+html[lang="th"] :is(.header-nav a, .header-btn:not(.lang-toggle), .delivery-bar, .skill-label, .filter-row, .cover-label, .contact-map figcaption, .process-title, [class*="tracking-"]) {
+  letter-spacing: 0;
+}
+
+html[lang="th"] :is(.header-nav a, .header-btn:not(.lang-toggle), .delivery-bar, .skill-label, .filter-row, .cover-label) {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+html[lang="th"] [class*="tracking-"].text-xs {
+  font-size: 0.85rem;
+}
+
+html[lang="th"] .section-title {
+  font-size: clamp(1.6rem, 3.1vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+html[lang="th"] .work-heading {
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+}
+
+html[lang="th"] .font-heading.text-2xl {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+html[lang="th"] .font-heading:has(a[href^="mailto:"]) {
+  font-family: var(--font-serif), serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+html[lang="th"] .leading-tight {
+  line-height: 1.5;
+}
+
+html[lang="th"] :is(.text-sm, .step-detail) {
+  line-height: 1.75;
+}
+
+html[lang="th"] .intro-copy {
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  line-height: 1.75;
+}
+
+html[lang="th"] .hero-line {
+  font-size: clamp(1.9rem, 4.6vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+html[lang="th"] .process-title {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+html[lang="th"] .process-title-accent {
+  padding-inline: 0;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: inherit;
+  transform: none;
+}
+
+html[lang="th"] .step-title {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+html[lang="th"] .menu-label {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) and (max-width: 1100px) {
+  html[lang="th"] .header-nav a {
+    font-size: 0.8rem;
+  }
+}
+
+@media (min-width: 640px) {
+  html[lang="th"] .font-heading:has(a[href^="mailto:"]) {
+    font-size: 1.875rem;
+  }
 }

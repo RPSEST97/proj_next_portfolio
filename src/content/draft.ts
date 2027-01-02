@@ -6,7 +6,10 @@ export const draft: DraftContent = {
   close: "CLOSE",
   workLink: "Work",
   contactLink: "Contact",
-  languageLabel: "EN / ไทย",
+  languageCode: "EN",
+  languageSwitch: "EN, switch language to Thai",
+  navLabel: "Primary",
+  themeToggle: "Light / Dark",
   themeLight: "LIGHT",
   themeDark: "DARK",
   switchToLight: "Switch to light mode",
@@ -14,52 +17,42 @@ export const draft: DraftContent = {
   heroName: "RAPHATSAK",
   heroLine: "What do You Desire ?",
   heroStill: "/images/hero-still.webp",
-  heroVideo: { webm: "/videos/hero-turn.webm", packed: "/videos/hero-turn-packed.mp4" },
+  heroAnimation: { small: "/images/hero-turn-480.webp", large: "/images/hero-turn-600.webp" },
   delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVER"],
-  introEn:
+  intro:
     "Clear interfaces, reliable builds, and a design process that starts with requirements. Ease of use, a calm finish, and a steady plan come together, with the team and the client aligned in fluent Thai and English.",
-  introTh: [
-    "ออกแบบให้ใช้งานง่าย สร้างงานที่นำไปใช้ได้จริง และเริ่มจากความต้องการของงานเป็นลำดับแรก",
-    "ดูแลให้งานเรียบร้อยและเป็นไปตามแผน พร้อมประสานงานระหว่างทีมและลูกค้าได้ทั้งภาษาไทยและภาษาอังกฤษ",
-  ],
   processTitle: "How he works",
-  processTh: "วิธีทำงาน",
+  processAccent: "works",
   steps: [
     {
       number: "01",
       title: "Discover",
       detail: "User research",
-      th: "ค้นหาและวิจัยผู้ใช้",
     },
     {
       number: "02",
       title: "Define",
       detail: "Flows and architecture",
-      th: "โฟลว์และสถาปัตยกรรม",
     },
     {
       number: "03",
       title: "Design",
       detail: "Figma and prototyping",
-      th: "ออกแบบบน Figma",
     },
     {
       number: "04",
       title: "Develop",
       detail: "Full-stack development",
-      th: "พัฒนาส่วนหน้าและหลังบ้าน",
     },
     {
       number: "05",
       title: "Deliver",
       detail: "From staging to production",
-      th: "ส่งมอบขึ้นระบบ",
     },
   ],
-  researchTitle: "Research leads.\nEngineering completes it.",
   researchLine: "Research leads.",
+  researchLineEnd: "Engineering completes it.",
   researchSub: "UX research with Vue, React, TypeScript, and GoLang.",
-  researchTh: "วิจัยผู้ใช้นำทาง งานวิศวกรรมทำให้งานเสร็จ",
   skills: [
     {
       label: "PRACTICE",
@@ -85,7 +78,17 @@ export const draft: DraftContent = {
     },
   ],
   workTitle: "Selected work",
-  workTh: "ผลงานที่เลือก",
+  carousel: {
+    action: "View Case",
+    previous: "Previous project",
+    next: "Next project",
+    empty: "No projects in this category yet.",
+    role: "carousel",
+    slideRole: "slide",
+    hint: "Use the left and right arrow keys to browse.",
+    of: "of",
+    newTab: "opens in a new tab",
+  },
   filters: [
     { id: "all", label: "ALL" },
     { id: "ux", label: "UX AND RESEARCH" },
@@ -174,12 +177,9 @@ export const draft: DraftContent = {
     },
   ],
   aboutTitle: "About",
-  aboutTh: "เกี่ยวกับฉัน",
   aboutMeta: "4+ YEARS · MSC UX DESIGN · BANGKOK",
-  aboutEn:
+  aboutBio:
     "Strategic Full-Stack Software Engineer and UX Strategist with 4+ years of experience across FinTech, B2B SaaS, marketplace, and creative technology. Vue.js, React.js, TypeScript, and GoLang/Node.js, with an MSc in User Experience Design (Merit) from the University of Portsmouth.",
-  aboutBioTh:
-    "นักพัฒนาซอฟต์แวร์ Full-Stack และนักออกแบบ UX/UI ที่มีประสบการณ์มากกว่า 4 ปี ในการสร้างผลิตภัณฑ์ดิจิทัลทั้งสาย FinTech, B2B SaaS, Marketplace และ Creative Tech เชี่ยวชาญด้าน Vue.js, React.js, TypeScript, GoLang และ Node.js ควบคู่กับวุฒิปริญญาโท MSc in User Experience Design (Merit) จาก University of Portsmouth",
   aboutPhotos: [
     {
       src: "/images/photos/graduation-spinnaker.webp",
@@ -197,34 +197,27 @@ export const draft: DraftContent = {
     title: "Map of Din Daeng, Bangkok 10400",
   },
   bangkokTitle: ["Based in Bangkok.", "Open to Thailand and remote roles."],
-  bangkokTh: "อยู่ที่กรุงเทพ พร้อมงานในประเทศไทยและงานรีโมต",
   coversLabel: "WHAT THE WORK COVERS",
-  coversLabelTh: "ขอบเขตงาน",
   covers: [
     {
       title: "UX research and interface",
       detail: "Personas, flows, Figma prototypes, usability tests.",
-      th: "วิจัยผู้ใช้ ออกแบบหน้าจอ และทดสอบ",
     },
     {
       title: "Full-stack product builds",
       detail: "Vue or React fronts, GoLang or Node services.",
-      th: "หน้าบ้านและบริการหลังบ้าน",
     },
     {
       title: "Secure access and payments",
       detail: "JWT, social OAuth, payment gateways.",
-      th: "สิทธิ์เข้าใช้และการชำระเงิน",
     },
     {
       title: "Creative media",
       detail: "RPS EST.1997, WooferLab, music and motion.",
-      th: "งานดนตรีและสื่อภาพเคลื่อนไหว",
     },
   ],
   piecesTitle: "From brief to a product people can use.",
   piecesSub: "Four pieces, each with a different shape.",
-  piecesTh: "สี่ผลงาน คนละรูปแบบ",
   details: [
     {
       label: "AURA",
@@ -258,15 +251,12 @@ export const draft: DraftContent = {
   ],
   finemaDetail:
     "GoLang microservices, Vue 3 dashboard with role-based access, and deployment with AWS, Docker, and CI/CD.",
-  finemaPlace: "Finema กรุงเทพ",
   houseRole: [
     "Full Stack Developer, Bangkok, September",
     "2020 – December 2022.",
   ],
   houseDetail: "Verscan, Bluuu, and CDIO 2021.",
-  housePlace: "House of Dev กรุงเทพ",
   experienceTitle: "Experience and education",
-  experienceTh: "ประสบการณ์และการศึกษา",
   experience: [
     {
       name: "Finema",
@@ -300,11 +290,9 @@ export const draft: DraftContent = {
     },
   ],
   contactTitle: "Contact",
-  contactTh: "ติดต่อ",
   contactLocation: "Bangkok, Thailand (GMT+7)",
   email: "raphatsak13@gmail.com",
   alias: "Creative alias RPS EST.1997 · YouTube @RPS_rapper_",
-  aliasTh: "นามแฝงงานสร้างสรรค์ RPS EST.1997",
   footerWrite: "Write to raphatsak13@gmail.com",
   footerName: ["RAPHATSAK", "SRIWATANAWORACHAI"],
   footerColumns: [
