@@ -32,4 +32,6 @@ Static bilingual portfolio sample. Porcelain theme, December 2026.
 - `src/components/providers/` — theme and language state
 - `src/app/` — Next.js layout, page, and styles
 - `src/app/fonts/` — self-hosted fonts
-- `public/images/` — portrait and porcelain backgrounds
+- `public/images/` — portrait, porcelain backgrounds, work images, and company logos
+
+To add a carousel card, append an entry to `projects` in `src/content/draft.ts` and put its image in `public/images/work/`.

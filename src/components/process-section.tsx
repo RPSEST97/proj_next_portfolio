@@ -51,7 +51,7 @@ export function ProcessSection() {
         </div>
       </section>
 
-      <section className="porcelain">
+      <section className="porcelain surface-skills">
         <div className="site-shell py-14 text-center md:py-16">
           {showEn ? (
             <>

@@ -20,13 +20,18 @@ export function HeroSection() {
           />
           <p className="hero-line">{content.heroLine}</p>
         </div>
-        <div className="delivery-bar">
-          {content.delivery.map((item) => (
-            <span key={item}>{item}</span>
+        <ol className="delivery-bar">
+          {content.delivery.map((item, index) => (
+            <li key={item}>
+              <span className="delivery-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {item}
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
-      <section className="porcelain">
+      <section className="porcelain surface-intro">
         <div className="intro-copy">
           {showEn ? <p>{content.introEn}</p> : null}
           {showTh

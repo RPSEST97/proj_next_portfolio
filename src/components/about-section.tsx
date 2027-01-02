@@ -31,7 +31,7 @@ export function AboutSection() {
 
   return (
     <>
-      <section className="porcelain" id="about">
+      <section className="porcelain surface-about" id="about">
         <div className="site-shell py-14 text-center md:py-16">
           {showEn ? <h2 className="section-title">{content.aboutTitle}</h2> : null}
           {showTh ? (
@@ -75,7 +75,7 @@ export function AboutSection() {
         </div>
       </section>
 
-      <section className="porcelain">
+      <section className="porcelain surface-covers">
         <div className="site-shell split-grid grid gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
           <div>
             <p className="cover-label">

@@ -97,7 +97,13 @@ export const draft: DraftContent = {
       description:
         "MSc UX exploration of AI music and visuals for well-being. Survey of 26 young adults.",
       filter: "ux",
-      tone: "aura",
+      image: {
+        src: "/images/work/aura.webp",
+        alt: "Three views of the Aura portable music player",
+        width: 1200,
+        height: 750,
+        position: "center",
+      },
     },
     {
       id: "finema",
@@ -106,7 +112,13 @@ export const draft: DraftContent = {
       description:
         "B2B FinTech dashboard in Vue 3 and GoLang, with role-based access.",
       filter: "fullstack",
-      tone: "finema",
+      image: {
+        src: "/images/work/finema.webp",
+        alt: "Finema company website",
+        width: 1100,
+        height: 588,
+        position: "left center",
+      },
     },
     {
       id: "verscan",
@@ -114,7 +126,13 @@ export const draft: DraftContent = {
       meta: "House of Dev",
       description: "Asset platform. Vue.js, Node.js, PostgreSQL.",
       filter: "fullstack",
-      tone: "verscan",
+      image: {
+        src: "/images/work/verscan.webp",
+        alt: "Verscan asset management dashboard",
+        width: 1100,
+        height: 616,
+        position: "left top",
+      },
     },
     {
       id: "bluuu",
@@ -123,7 +141,13 @@ export const draft: DraftContent = {
       description:
         "Matching and booking with bilingual login, payments, and LINE alerts.",
       filter: "fullstack",
-      tone: "bluuu",
+      image: {
+        src: "/images/work/bluuu.webp",
+        alt: "Bluuu home cleaning booking website",
+        width: 1100,
+        height: 688,
+        position: "center top",
+      },
     },
   ],
   aboutTitle: "About",
@@ -191,6 +215,8 @@ export const draft: DraftContent = {
         "Thai and English login, Pay Solutions, LINE notifications. bluuu.co/en",
     },
   ],
+  finemaLogo: "/images/companies/finema.webp",
+  houseLogo: "/images/companies/house-of-dev.webp",
   finemaRole: [
     "Mid-Level Full Stack Developer, Bangkok,",
     "February 2022 – December 2023.",

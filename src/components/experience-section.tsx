@@ -7,7 +7,7 @@ export function ExperienceSection() {
 
   return (
     <>
-      <section className="porcelain">
+      <section className="porcelain surface-pieces">
         <div className="site-shell py-14 md:py-16">
           {showEn ? <h2 className="section-title">{content.piecesTitle}</h2> : null}
           <p className="mt-3 text-sm text-[var(--muted)]">
@@ -30,9 +30,12 @@ export function ExperienceSection() {
         </div>
       </section>
 
-      <section className="porcelain">
+      <section className="porcelain surface-companies" id="companies">
         <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
-          <div className="navy-block">Finema</div>
+          <div className="navy-block company-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.finemaLogo} alt="Finema" width={640} height={226} loading="lazy" />
+          </div>
           <div>
             {content.finemaRole.map((line) => (
               <p key={line} className="font-heading text-2xl leading-tight">
@@ -63,11 +66,14 @@ export function ExperienceSection() {
               </p>
             ) : null}
           </div>
-          <div className="navy-block max-md:order-first">House of Dev</div>
+          <div className="navy-block company-block max-md:order-first">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.houseLogo} alt="House of Dev" width={625} height={102} loading="lazy" />
+          </div>
         </div>
       </section>
 
-      <section className="porcelain" id="experience">
+      <section className="porcelain surface-experience" id="experience">
         <div className="site-shell py-14 md:py-16">
           {showEn ? (
             <h2 className="section-title">{content.experienceTitle}</h2>

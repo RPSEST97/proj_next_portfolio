@@ -8,7 +8,14 @@ export type WorkCard = {
   meta: string;
   description: string;
   filter: Exclude<WorkFilter, "all">;
-  tone: "aura" | "finema" | "verscan" | "bluuu";
+  /** Optional cover image. Cards without one show their title. */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    position?: string;
+  };
 };
 
 export type DetailCard = {
@@ -88,6 +95,8 @@ export type DraftContent = {
   piecesSub: string;
   piecesTh: string;
   details: DetailCard[];
+  finemaLogo: string;
+  houseLogo: string;
   finemaRole: string[];
   finemaDetail: string;
   finemaPlace: string;
