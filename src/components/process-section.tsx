@@ -15,24 +15,38 @@ export function ProcessSection() {
               {content.processTh}
             </p>
           ) : null}
-          <div className="step-grid">
-            {content.steps.map((step) => (
-              <article key={step.number}>
-                <p className="text-sm tracking-[0.12em] text-[#9eb0c8]">
-                  {step.number}
-                </p>
-                <h3 className="font-heading mt-1 text-2xl">{step.title}</h3>
-                {showEn ? (
-                  <p className="mt-2 text-sm text-[#d5deea]">{step.detail}</p>
-                ) : null}
-                {showTh ? (
-                  <p className="mt-1 text-sm text-[#c5d0e0] thai" lang="th">
-                    {step.th}
-                  </p>
-                ) : null}
-              </article>
+          <ol className="step-grid">
+            {content.steps.map((step, index) => (
+              <li key={step.number} className="step">
+                <div className="step-track">
+                  <span className="step-node">{step.number}</span>
+                  {index < content.steps.length - 1 ? (
+                    <span className="step-connector" aria-hidden="true">
+                      <svg viewBox="0 0 10 12" width="10" height="12">
+                        <path
+                          d="M1 1l7 5-7 5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                        />
+                      </svg>
+                    </span>
+                  ) : null}
+                </div>
+                <div className="step-body">
+                  <h3 className="font-heading text-2xl">{step.title}</h3>
+                  {showEn ? (
+                    <p className="mt-2 text-sm text-[#d5deea]">{step.detail}</p>
+                  ) : null}
+                  {showTh ? (
+                    <p className="mt-1 text-sm text-[#c5d0e0] thai" lang="th">
+                      {step.th}
+                    </p>
+                  ) : null}
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

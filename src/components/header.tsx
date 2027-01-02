@@ -18,8 +18,8 @@ export function Header() {
 
   return (
     <header className="relative z-20">
-      <div className="site-shell flex items-center justify-between gap-4 py-5 text-[0.82rem] tracking-[0.04em]">
-        <div className="flex items-center gap-3">
+      <div className="header-bar flex items-center justify-between gap-3 py-5 text-[0.82rem] tracking-[0.04em]">
+        <div className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
           <button
             type="button"
             className="rounded-full border border-[#1c3558]/70 px-3 py-1 text-[0.72rem] tracking-[0.14em]"
@@ -31,7 +31,7 @@ export function Header() {
           </button>
           <a href="#work">{content.workLink}</a>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 whitespace-nowrap sm:gap-3">
           <button
             type="button"
             className="tracking-[0.04em]"
@@ -47,7 +47,7 @@ export function Header() {
       {open ? (
         <nav
           id="site-menu"
-          className="site-shell pb-4 text-sm"
+          className="header-bar pb-4 text-sm"
           aria-label="Primary"
         >
           <ul className="flex flex-col gap-2">
