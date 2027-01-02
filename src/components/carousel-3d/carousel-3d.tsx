@@ -186,7 +186,7 @@ function Carousel({
     if (!scrollDriven || !canMove || !root || !pin) return;
     const state = motion.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const touch = window.matchMedia("(pointer: coarse)");
     let range = 0;
     let top = 0;
     let last = 0;
@@ -201,7 +201,7 @@ function Carousel({
     const layout = () => {
       const available = window.innerHeight - stickyOffset;
       const height = pin.offsetHeight;
-      const pinned = fine.matches && !reduce.matches && height <= available;
+      const pinned = !touch.matches && !reduce.matches && height <= available;
       range = pinned ? scrollSteps * SCROLL_PER_STEP : 0;
       top = stickyOffset + Math.max(0, (available - height) / 2);
       root.style.height = pinned ? `${height + range}px` : "";
