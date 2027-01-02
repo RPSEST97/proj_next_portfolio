@@ -30,9 +30,12 @@ export function ExperienceSection() {
         </div>
       </section>
 
-      <section className="porcelain">
+      <section className="porcelain" id="companies">
         <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
-          <div className="navy-block">Finema</div>
+          <div className="navy-block company-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.finemaLogo} alt="Finema" width={640} height={226} loading="lazy" />
+          </div>
           <div>
             {content.finemaRole.map((line) => (
               <p key={line} className="font-heading text-2xl leading-tight">
@@ -63,7 +66,10 @@ export function ExperienceSection() {
               </p>
             ) : null}
           </div>
-          <div className="navy-block">House of Dev</div>
+          <div className="navy-block company-block max-md:order-first">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={content.houseLogo} alt="House of Dev" width={625} height={102} loading="lazy" />
+          </div>
         </div>
       </section>
 
@@ -82,7 +88,7 @@ export function ExperienceSection() {
               <div key={row.name} className="experience-row">
                 <h3 className="font-semibold">{row.name}</h3>
                 <p className="text-sm leading-6 text-[var(--muted)]">{row.detail}</p>
-                <p className="text-sm text-[#2f5f9a]">{row.years}</p>
+                <p className="text-sm text-[#2f5f9a] dark:text-[#b4cbe8]">{row.years}</p>
               </div>
             ))}
           </div>

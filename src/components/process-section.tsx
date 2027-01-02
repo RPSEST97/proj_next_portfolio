@@ -1,38 +1,53 @@
 "use client";
 
+import { ProcessCorner, ProcessMedallion, ProcessOrnament } from "@/components/process-art";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function ProcessSection() {
   const { content, showEn, showTh } = useLanguage();
+  const split = content.processTitle.lastIndexOf(" ");
+  const titleLead = content.processTitle.slice(0, split);
+  const titleAccent = content.processTitle.slice(split + 1);
 
   return (
     <>
-      <section className="navy-band" id="process">
-        <div className="site-shell py-12 md:py-16">
-          {showEn ? <h2 className="section-title">{content.processTitle}</h2> : null}
-          {showTh ? (
-            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
-              {content.processTh}
-            </p>
-          ) : null}
-          <div className="step-grid">
-            {content.steps.map((step) => (
-              <article key={step.number}>
-                <p className="text-sm tracking-[0.12em] text-[#9eb0c8]">
-                  {step.number}
-                </p>
-                <h3 className="font-heading mt-1 text-2xl">{step.title}</h3>
-                {showEn ? (
-                  <p className="mt-2 text-sm text-[#d5deea]">{step.detail}</p>
-                ) : null}
-                {showTh ? (
-                  <p className="mt-1 text-sm text-[#c5d0e0] thai" lang="th">
-                    {step.th}
-                  </p>
-                ) : null}
-              </article>
-            ))}
+      <section className="process-section" id="process">
+        <ProcessCorner corner="start" />
+        <ProcessCorner corner="end" />
+        <div className="process-inner">
+          <div className="process-head">
+            {showEn ? (
+              <h2 className="process-title">
+                {titleLead} <span className="process-title-accent">{titleAccent}</span>
+              </h2>
+            ) : (
+              <h2 className="process-title thai" lang="th">
+                {content.processTh}
+              </h2>
+            )}
+            <ProcessOrnament />
+            {showEn && showTh ? (
+              <p className="process-th thai" lang="th">
+                {content.processTh}
+              </p>
+            ) : null}
           </div>
+          <ol className="step-grid">
+            {content.steps.map((step, index) => (
+              <li key={step.number} className="step">
+                <ProcessMedallion index={index} />
+                <div className="step-body">
+                  <h3 className="step-title">{step.title}</h3>
+                  {showEn ? <p className="step-detail">{step.detail}</p> : null}
+                  {showTh ? (
+                    <p className="step-detail step-th thai" lang="th">
+                      {step.th}
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -2,13 +2,30 @@ export type Locale = "both" | "en" | "th";
 
 export type WorkFilter = "all" | "ux" | "fullstack";
 
+/** Transparent turnaround clip. Both files share the still's framing. */
+export type HeroVideo = {
+  /** VP9 with alpha, for Chrome, Edge, and Firefox. */
+  webm: string;
+  /** HEVC with alpha (.mov or .mp4), for Safari. */
+  hevc: string;
+};
+
 export type WorkCard = {
   id: string;
   title: string;
   meta: string;
   description: string;
   filter: Exclude<WorkFilter, "all">;
-  tone: "aura" | "finema" | "verscan" | "bluuu";
+  /** External link, opened in a new tab. */
+  href?: string;
+  /** Optional cover image. Cards without one show their title. */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    position?: string;
+  };
 };
 
 export type DetailCard = {
@@ -55,6 +72,8 @@ export type DraftContent = {
   switchToDark: string;
   heroName: string;
   heroLine: string;
+  heroStill: string;
+  heroVideo?: HeroVideo;
   delivery: string[];
   introEn: string;
   introTh: string[];
@@ -88,6 +107,8 @@ export type DraftContent = {
   piecesSub: string;
   piecesTh: string;
   details: DetailCard[];
+  finemaLogo: string;
+  houseLogo: string;
   finemaRole: string[];
   finemaDetail: string;
   finemaPlace: string;

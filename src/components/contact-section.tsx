@@ -7,7 +7,7 @@ export function ContactSection() {
 
   return (
     <section className="porcelain" id="contact">
-      <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
+      <div className="site-shell split-grid grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
         <div>
           {showEn ? <h2 className="section-title">{content.contactTitle}</h2> : null}
           {showTh ? (
@@ -16,7 +16,7 @@ export function ContactSection() {
             </p>
           ) : null}
           <p className="mt-4 text-[var(--muted)]">{content.contactLocation}</p>
-          <p className="font-heading mt-2 text-3xl">
+          <p className="font-heading mt-2 text-2xl wrap-anywhere sm:text-3xl">
             <a href={`mailto:${content.email}`}>{content.email}</a>
           </p>
           {showEn ? <p className="mt-3 text-sm text-[var(--muted)]">{content.alias}</p> : null}

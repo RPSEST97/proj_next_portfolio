@@ -1,6 +1,7 @@
 "use client";
 
 import { Header } from "@/components/header";
+import { HeroPortrait } from "@/components/hero-portrait";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function HeroSection() {
@@ -12,19 +13,23 @@ export function HeroSection() {
         <Header />
         <h1 className="hero-name">{content.heroName}</h1>
         <div className="hero-stage">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="hero-portrait"
-            src="/images/portrait.png"
+          <HeroPortrait
+            still={content.heroStill}
+            video={content.heroVideo}
             alt="Raphatsak Sriwatanaworachai"
           />
           <p className="hero-line">{content.heroLine}</p>
         </div>
-        <div className="delivery-bar">
-          {content.delivery.map((item) => (
-            <span key={item}>{item}</span>
+        <ol className="delivery-bar">
+          {content.delivery.map((item, index) => (
+            <li key={item}>
+              <span className="delivery-num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {item}
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
       <section className="porcelain">
         <div className="intro-copy">
