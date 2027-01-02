@@ -1,23 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/providers/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Header() {
-  const { content, cycleLocale, locale, showEn, showTh } = useLanguage();
+  const { content } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const links = [
-    { href: "#process", label: content.processTitle, th: content.processTh },
-    { href: "#work", label: content.workTitle, th: content.workTh },
-    { href: "#about", label: content.aboutTitle, th: content.aboutTh },
-    { href: "#experience", label: content.experienceTitle, th: content.experienceTh },
-    { href: "#contact", label: content.contactTitle, th: content.contactTh },
+    { href: "#process", label: content.processTitle },
+    { href: "#work", label: content.workTitle },
+    { href: "#about", label: content.aboutTitle },
+    { href: "#experience", label: content.experienceTitle },
+    { href: "#contact", label: content.contactTitle },
   ];
 
-  // A modal <dialog> traps focus, handles Esc, and returns focus on close.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   const openMenu = () => {
     dialogRef.current?.showModal();
     dialogRef.current?.focus();
@@ -26,39 +33,35 @@ export function Header() {
   const closeMenu = () => dialogRef.current?.close();
 
   return (
-    <header className="site-header">
+    <header className={scrolled ? "site-header is-scrolled" : "site-header"}>
       <div className="header-bar">
-        <div className="header-group">
+        <a className="header-mark" href="#top">
+          {content.heroName}
+        </a>
+        <nav className="header-nav" aria-label="Primary">
+          {links.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="header-actions">
+          <ThemeToggle />
           <button
             type="button"
-            className="header-btn"
+            className="header-menu-btn"
             aria-haspopup="dialog"
             aria-expanded={open}
             aria-controls="site-menu"
+            aria-label={content.menu}
             onClick={openMenu}
           >
-            <svg className="header-icon" viewBox="0 0 16 12" width="14" height="11" aria-hidden="true">
-              <path d="M0 1h16M0 6h11M0 11h16" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-            {content.menu}
+            <span className="header-burger" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
-          <a className="header-btn" href="#work">
-            {content.workLink}
-          </a>
-        </div>
-        <div className="header-group">
-          <button
-            type="button"
-            className="header-btn"
-            aria-label={`Language, currently ${locale}`}
-            onClick={cycleLocale}
-          >
-            {content.languageLabel}
-          </button>
-          <ThemeToggle />
-          <a className="header-btn header-btn-solid" href="#contact">
-            {content.contactLink}
-          </a>
         </div>
       </div>
       <dialog
@@ -70,14 +73,15 @@ export function Header() {
         onClose={() => setOpen(false)}
       >
         <div className="header-bar">
-          <div className="header-group">
-            <button type="button" className="header-btn" onClick={closeMenu}>
-              <svg className="header-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-                <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
-              {content.close}
-            </button>
-          </div>
+          <a className="header-mark" href="#top" onClick={closeMenu}>
+            {content.heroName}
+          </a>
+          <button type="button" className="header-menu-btn" onClick={closeMenu} aria-label={content.close}>
+            <span className="header-burger is-close" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
         </div>
         <nav className="menu-nav" aria-label="Primary">
           <ul>
@@ -87,14 +91,7 @@ export function Header() {
                   <span className="menu-num" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="menu-text">
-                    {showEn ? <span className="menu-label">{link.label}</span> : null}
-                    {showTh ? (
-                      <span className={showEn ? "menu-th thai" : "menu-label thai"} lang="th">
-                        {link.th}
-                      </span>
-                    ) : null}
-                  </span>
+                  <span className="menu-label">{link.label}</span>
                 </a>
               </li>
             ))}

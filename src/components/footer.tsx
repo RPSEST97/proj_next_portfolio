@@ -4,7 +4,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Footer() {
-  const { content, cycleLocale } = useLanguage();
+  const { content } = useLanguage();
 
   return (
     <footer className="navy-band">
@@ -12,10 +12,6 @@ export function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <a href={`mailto:${content.email}`}>{content.footerWrite}</a>
           <p className="flex items-center gap-2">
-            <button type="button" onClick={cycleLocale}>
-              {content.languageLabel}
-            </button>
-            <span aria-hidden="true">·</span>
             <ThemeToggle variant="footer" />
           </p>
         </div>

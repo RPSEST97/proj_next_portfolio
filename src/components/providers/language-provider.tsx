@@ -24,26 +24,20 @@ type LanguageContextValue = {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-function isLocale(value: string | null): value is Locale {
-  return value === "both" || value === "en" || value === "th";
-}
-
 const order: Locale[] = ["both", "en", "th"];
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("both");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (isLocale(stored)) {
-      setLocaleState(stored);
-    }
+    // English only for now. Thai copy stays in the content files for later.
+    setLocaleState("en");
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = locale === "th" ? "th" : "en";
+    document.documentElement.lang = "en";
     document.title = "Raphatsak Sriwatanaworachai";
-    window.localStorage.setItem(STORAGE_KEY, locale);
+    window.localStorage.setItem(STORAGE_KEY, "en");
   }, [locale]);
 
   const setLocale = useCallback((next: Locale) => {
@@ -63,8 +57,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       content: draft,
       setLocale,
       cycleLocale,
-      showEn: locale !== "th",
-      showTh: locale !== "en",
+      showEn: true,
+      showTh: false,
     }),
     [locale, setLocale, cycleLocale],
   );
