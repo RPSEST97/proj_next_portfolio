@@ -13,7 +13,7 @@ export const draft: DraftContent = {
   switchToDark: "Switch to dark mode",
   heroName: "RAPHATSAK",
   heroLine: "What do You Desire ?",
-  delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVERY"],
+  delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVER"],
   introEn:
     "Clear interfaces, reliable builds, and a design process that starts with requirements. Ease of use, a calm finish, and a steady plan come together, with the team and the client aligned in fluent Thai and English.",
   introTh: [
