@@ -13,8 +13,8 @@ export const draft: DraftContent = {
   switchToDark: "Switch to dark mode",
   heroName: "RAPHATSAK",
   heroLine: "What do You Desire ?",
-  heroStill: "/images/portrait.png",
-  // heroVideo: { webm: "/videos/hero-turn.webm", hevc: "/videos/hero-turn.mov" },
+  heroStill: "/images/hero-still.webp",
+  heroVideo: { webm: "/videos/hero-turn.webm", packed: "/videos/hero-turn-packed.mp4" },
   delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVER"],
   introEn:
     "Clear interfaces, reliable builds, and a design process that starts with requirements. Ease of use, a calm finish, and a steady plan come together, with the team and the client aligned in fluent Thai and English.",
@@ -178,11 +178,22 @@ export const draft: DraftContent = {
     "Strategic Full-Stack Software Engineer and UX Strategist with 4+ years of experience across FinTech, B2B SaaS, marketplace, and creative technology. Vue.js, React.js, TypeScript, and GoLang/Node.js, with an MSc in User Experience Design (Merit) from the University of Portsmouth.",
   aboutBioTh:
     "นักพัฒนาซอฟต์แวร์ Full-Stack และนักออกแบบ UX/UI ที่มีประสบการณ์มากกว่า 4 ปี ในการสร้างผลิตภัณฑ์ดิจิทัลทั้งสาย FinTech, B2B SaaS, Marketplace และ Creative Tech เชี่ยวชาญด้าน Vue.js, React.js, TypeScript, GoLang และ Node.js ควบคู่กับวุฒิปริญญาโท MSc in User Experience Design (Merit) จาก University of Portsmouth",
+  aboutPhotos: [
+    {
+      src: "/images/photos/graduation-spinnaker.webp",
+      alt: "Raphatsak in graduation cap and gown, holding a scroll by the waterfront with the Spinnaker Tower behind him",
+    },
+    {
+      src: "/images/photos/graduation-guildhall.webp",
+      alt: "Raphatsak in a graduation gown, holding his cap in front of a statue outside the Guildhall",
+    },
+  ],
+  contactPhoto: {
+    src: "/images/photos/stadium.webp",
+    alt: "Raphatsak standing with arms crossed beside the pitch in a football stadium",
+  },
   bangkokTitle: ["Based in Bangkok.", "Open to Thailand and remote roles."],
   bangkokTh: "อยู่ที่กรุงเทพ พร้อมงานในประเทศไทยและงานรีโมต",
-  splitPlaceholder: "Placeholder / Split image",
-  porcelainCaption: "White and blue porcelain",
-  porcelainCaptionTh: "มังกรบนเครื่องเคลือบ",
   coversLabel: "WHAT THE WORK COVERS",
   coversLabelTh: "ขอบเขตงาน",
   covers: [
@@ -207,7 +218,6 @@ export const draft: DraftContent = {
       th: "งานดนตรีและสื่อภาพเคลื่อนไหว",
     },
   ],
-  coveragePlaceholder: "Placeholder / Coverage image",
   piecesTitle: "From brief to a product people can use.",
   piecesSub: "Four pieces, each with a different shape.",
   piecesTh: "สี่ผลงาน คนละรูปแบบ",
@@ -291,7 +301,6 @@ export const draft: DraftContent = {
   email: "raphatsak13@gmail.com",
   alias: "Creative alias RPS EST.1997 · YouTube @RPS_rapper_",
   aliasTh: "นามแฝงงานสร้างสรรค์ RPS EST.1997",
-  contactPlaceholder: "Placeholder / Contact image",
   footerWrite: "Write to raphatsak13@gmail.com",
   footerName: ["RAPHATSAK", "SRIWATANAWORACHAI"],
   footerColumns: [
@@ -307,5 +316,4 @@ export const draft: DraftContent = {
   ],
   footerNote:
     "Design sample only. Not the live portfolio. Porcelain theme, December 2026.",
-  replaceImage: "Replace image",
 };

@@ -76,7 +76,7 @@ body {
   text-shadow: 0 0 6px var(--background), 0 0 14px var(--background);
 }
 
-.porcelain :is(.skill-card, .detail-card, .work-card, .placeholder-card, .navy-block) {
+.porcelain :is(.skill-card, .detail-card, .work-card, .navy-block) {
   text-shadow: none;
 }
 
@@ -146,7 +146,7 @@ html:not(.dark) .hero-shell {
 .hero-stage {
   position: relative;
   z-index: 1;
-  margin-top: max(-11vw, -10.5rem);
+  margin-top: max(-9vw, -8.5rem);
 }
 
 .hero-portrait {
@@ -154,7 +154,6 @@ html:not(.dark) .hero-shell {
   z-index: 1;
   width: min(680px, 70vw);
   margin-inline: auto;
-  transform: translateX(4%);
 }
 
 .hero-portrait img {
@@ -163,7 +162,8 @@ html:not(.dark) .hero-shell {
   height: auto;
 }
 
-.hero-portrait video {
+.hero-portrait video,
+.hero-portrait canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -185,11 +185,11 @@ html:not(.dark) .hero-shell {
   font-size: clamp(2.4rem, 6.4vw, 4.8rem);
   line-height: 1.05;
   color: #f4f7fb;
-  text-shadow: 0 1px 12px rgb(20 40 70 / 0.35);
+  text-shadow: 0 2px 6px rgb(10 16 26 / 0.75), 0 0 22px rgb(10 16 26 / 0.7);
 }
 
 html:not(.dark) .hero-line {
-  text-shadow: 0 3px 5px rgb(11 32 60 / 0.5);
+  text-shadow: 0 2px 5px rgb(11 32 60 / 0.7), 0 0 22px rgb(11 32 60 / 0.6);
 }
 
 .intro-copy {
@@ -230,8 +230,7 @@ html:not(.dark) .hero-line {
 }
 
 .navy-band .section-th,
-.navy-band .intro-th,
-.navy-band .caption {
+.navy-band .intro-th {
   color: #c5d0e0;
 }
 
@@ -493,29 +492,98 @@ html:not(.dark) .hero-line {
   color: #9eb6d8;
 }
 
-.placeholder-card {
-  background: #f7fbff;
-  border: 1px dashed #c5d3e4;
-  min-height: 280px;
-  aspect-ratio: 4 / 5;
+.about-grid {
   display: grid;
-  place-items: center;
-  text-align: center;
-  color: #5d7190;
-  padding: 1.5rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-.dark .placeholder-card {
-  background: rgb(38 43 51 / 0.7);
-  border-color: #6b7380;
-  color: #c3c9d2;
+.about-copy {
+  text-shadow: 0 0 4px var(--background), 0 0 10px var(--background), 0 0 18px var(--background);
 }
 
-.caption {
-  margin-top: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--muted);
-  text-align: center;
+.about-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.about-photos .framed-photo:last-child {
+  margin-top: 18%;
+}
+
+/* Double-ruled porcelain mount */
+.framed-photo {
+  --f-line: rgb(47 95 154 / 0.55);
+  --f-ink: #2f5f9a;
+  position: relative;
+  margin: 0;
+  padding: clamp(0.4rem, 1vw, 0.75rem);
+  border: 1px solid var(--f-line);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.92),
+    inset 0 0 0 4px var(--f-line),
+    0 18px 40px -24px rgb(22 52 92 / 0.55);
+}
+
+.dark .framed-photo {
+  --f-line: rgb(200 208 220 / 0.4);
+  --f-ink: #c3c9d2;
+  background: rgb(30 34 40 / 0.85);
+  box-shadow:
+    inset 0 0 0 3px rgb(30 34 40),
+    inset 0 0 0 4px var(--f-line),
+    0 18px 40px -24px rgb(0 0 0 / 0.8);
+}
+
+.framed-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  outline: 1px solid var(--f-line);
+}
+
+.framed-photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--f-ink);
+  outline: 3px solid var(--background);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dark .framed-photo::after {
+  outline-color: #1e2228;
+}
+
+.split-grid .framed-photo {
+  width: 100%;
+  max-width: 22rem;
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-copy {
+    text-align: center;
+  }
+
+  .about-photos {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
 }
 
 .cover-item {
@@ -641,7 +709,7 @@ html:not(.dark) .hero-line {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .split-grid figure {
+  .split-grid .framed-photo {
     width: 100%;
     max-width: 22rem;
     margin-inline: auto;
@@ -654,7 +722,7 @@ html:not(.dark) .hero-line {
   }
 
   .hero-stage {
-    margin-top: -10vw;
+    margin-top: -7vw;
   }
 
   .hero-portrait {
@@ -1304,4 +1372,13 @@ a.work-shell:focus-visible {
     max-width: min(100%, 14rem);
     max-height: 3.75rem;
   }
+}
+
+/* Kept in the page so Safari keeps decoding it for the canvas. */
+.hero-portrait .hero-packed-source {
+  inset: auto auto 0 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
 }
