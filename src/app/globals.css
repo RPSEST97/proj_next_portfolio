@@ -84,7 +84,7 @@ body {
   text-shadow: 0 0 6px var(--background), 0 0 14px var(--background);
 }
 
-.porcelain :is(.skill-card, .detail-card, .work-card, .placeholder-card, .navy-block) {
+.porcelain :is(.skill-card, .detail-card, .work-card, .navy-block) {
   text-shadow: none;
 }
 
@@ -137,33 +137,45 @@ html:not(.dark) .hero-shell {
     );
 }
 
+.hero-shell {
+  --wordmark-w: max(min(96vw, 1500px, 125svh), min(96vw, 560px));
+}
+
 .hero-name {
   position: relative;
   z-index: 0;
-  margin: 0.6rem 0 0;
-  padding-top: 0.04em;
-  font-family: var(--font-display), serif;
-  padding-right: 0.24em;
-  font-size: min(15.8vw, 16rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  text-align: center;
-  white-space: nowrap;
+  width: var(--wordmark-w);
+  margin: clamp(0.75rem, 1.6vw, 1.5rem) auto 0;
+  font-family: var(--font-wordmark), serif;
+  font-weight: 400;
   color: inherit;
+}
+
+.hero-name svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .hero-stage {
   position: relative;
   z-index: 1;
-  margin-top: max(-11vw, -10.5rem);
+  /* The head overlaps the lower part of the wordmark, as in the design. */
+  margin-top: calc(var(--wordmark-w) * -0.15);
 }
 
 .hero-portrait {
   position: relative;
   z-index: 1;
-  width: min(680px, 70vw);
+  width: min(760px, 84vw, max(460px, 72svh));
   margin-inline: auto;
-  transform: translateX(4%);
+  /* On the wrapper so the still, video, and canvas share one grade. */
+  filter: brightness(0.97) saturate(0.95) drop-shadow(0 0 10px rgb(255 255 255 / 0.7)) drop-shadow(0 10px 24px rgb(22 52 92 / 0.14));
+}
+
+.dark .hero-portrait {
+  filter: brightness(0.9) saturate(0.92) drop-shadow(0 0 10px rgb(8 10 14 / 0.6));
 }
 
 .hero-portrait img {
@@ -172,13 +184,28 @@ html:not(.dark) .hero-shell {
   height: auto;
 }
 
-.hero-portrait video {
+.hero-portrait video,
+.hero-portrait canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: bottom;
+}
+
+.hero-portrait video:not(.hero-packed-source),
+.hero-portrait canvas {
+  opacity: 0;
+}
+
+.hero-portrait[data-playing] img {
+  opacity: 0;
+}
+
+.hero-portrait[data-playing] video:not(.hero-packed-source),
+.hero-portrait[data-playing] canvas {
+  opacity: 1;
 }
 
 .hero-line {
@@ -245,8 +272,7 @@ html:not(.dark) .hero-line {
 }
 
 .navy-band .section-th,
-.navy-band .intro-th,
-.navy-band .caption {
+.navy-band .intro-th {
   color: #c5d0e0;
 }
 
@@ -508,29 +534,119 @@ html:not(.dark) .hero-line {
   color: #9eb6d8;
 }
 
-.placeholder-card {
-  background: #f7fbff;
-  border: 1px dashed #c5d3e4;
-  min-height: 280px;
-  aspect-ratio: 4 / 5;
+.about-grid {
   display: grid;
-  place-items: center;
-  text-align: center;
-  color: #5d7190;
-  padding: 1.5rem;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-.dark .placeholder-card {
-  background: rgb(38 43 51 / 0.7);
-  border-color: #6b7380;
-  color: #c3c9d2;
+.about-copy {
+  text-shadow: 0 0 4px var(--background), 0 0 10px var(--background), 0 0 18px var(--background);
 }
 
-.caption {
-  margin-top: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--muted);
+.about-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.about-photos .framed-photo:last-child {
+  margin-top: 18%;
+}
+
+/* Double-ruled porcelain mount */
+.framed-photo {
+  --f-line: rgb(47 95 154 / 0.55);
+  --f-ink: #2f5f9a;
+  position: relative;
+  margin: 0;
+  padding: clamp(0.4rem, 1vw, 0.75rem);
+  border: 1px solid var(--f-line);
+  background: rgb(255 255 255 / 0.92);
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.92),
+    inset 0 0 0 4px var(--f-line),
+    0 18px 40px -24px rgb(22 52 92 / 0.55);
+}
+
+.dark .framed-photo {
+  --f-line: rgb(200 208 220 / 0.4);
+  --f-ink: #c3c9d2;
+  background: rgb(30 34 40 / 0.85);
+  box-shadow:
+    inset 0 0 0 3px rgb(30 34 40),
+    inset 0 0 0 4px var(--f-line),
+    0 18px 40px -24px rgb(0 0 0 / 0.8);
+}
+
+.framed-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  outline: 1px solid var(--f-line);
+}
+
+.framed-photo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  background: var(--f-ink);
+  outline: 3px solid var(--background);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dark .framed-photo::after {
+  outline-color: #1e2228;
+}
+
+.contact-map {
+  width: 100%;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 26vw, 22rem);
+  border: 0;
+  outline: 1px solid var(--f-line);
+  background: #e6eef8;
+  filter: saturate(0.7);
+}
+
+.contact-map figcaption {
+  padding: 0.6rem 0.25rem 0.15rem;
   text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--f-ink);
+}
+
+.dark .contact-map iframe {
+  background: #1e2228;
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.6) brightness(0.95);
+}
+
+@media (max-width: 860px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-copy {
+    text-align: center;
+  }
+
+  .about-photos {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
 }
 
 .cover-item {
@@ -636,10 +752,6 @@ html:not(.dark) .hero-line {
 }
 
 @media (max-width: 900px) {
-  .hero-stage {
-    margin-top: -6vw;
-  }
-
   .skill-grid,
   .detail-grid {
     grid-template-columns: 1fr 1fr;
@@ -656,10 +768,8 @@ html:not(.dark) .hero-line {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .split-grid figure {
-    width: 100%;
-    max-width: 22rem;
-    margin-inline: auto;
+  .contact-map iframe {
+    height: 18rem;
   }
 }
 
@@ -669,12 +779,12 @@ html:not(.dark) .hero-line {
   }
 
   .hero-stage {
-    margin-top: -10vw;
+    margin-top: calc(var(--wordmark-w) * -0.12);
   }
 
   .hero-portrait {
-    width: 100vw;
-    max-width: 30rem;
+    width: min(115vw, 34rem);
+    margin-inline: calc((100% - min(115vw, 34rem)) / 2);
   }
 
   .hero-line {
@@ -1208,4 +1318,13 @@ html:has(.menu-overlay[open]) {
     max-width: min(100%, 14rem);
     max-height: 3.75rem;
   }
+}
+
+/* Kept in the page so Safari keeps decoding it for the canvas. */
+.hero-portrait .hero-packed-source {
+  inset: auto auto 0 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
 }

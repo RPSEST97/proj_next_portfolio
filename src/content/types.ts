@@ -6,8 +6,14 @@ export type WorkFilter = "all" | "ux" | "fullstack";
 export type HeroVideo = {
   /** VP9 with alpha, for Chrome, Edge, and Firefox. */
   webm: string;
-  /** HEVC with alpha (.mov or .mp4), for Safari. */
-  hevc: string;
+  /** H.264 with color on the left and the alpha matte on the right, drawn to a canvas in Safari. */
+  packed: string;
+};
+
+/** A 720x900 (4:5) photograph. */
+export type Photo = {
+  src: string;
+  alt: string;
 };
 
 export type WorkCard = {
@@ -94,15 +100,13 @@ export type DraftContent = {
   aboutMeta: string;
   aboutEn: string;
   aboutBioTh: string;
+  aboutPhotos: Photo[];
+  contactMap: { embedUrl: string; label: string; title: string };
   bangkokTitle: string[];
   bangkokTh: string;
-  splitPlaceholder: string;
-  porcelainCaption: string;
-  porcelainCaptionTh: string;
   coversLabel: string;
   coversLabelTh: string;
   covers: CoverItem[];
-  coveragePlaceholder: string;
   piecesTitle: string;
   piecesSub: string;
   piecesTh: string;
@@ -124,10 +128,8 @@ export type DraftContent = {
   email: string;
   alias: string;
   aliasTh: string;
-  contactPlaceholder: string;
   footerWrite: string;
   footerName: string[];
   footerColumns: { title: string; items: string[] }[];
   footerNote: string;
-  replaceImage: string;
 };

@@ -9,7 +9,15 @@ export function HeroSection() {
   return (
     <>
       <section className="hero-shell" id="top">
-        <h1 className="hero-name">{content.heroName}</h1>
+        <h1 className="hero-name">
+          <span className="sr-only">{content.heroName}</span>
+          {/* Bounds fit the ink of "RAPHATSAK" in Elsie Swash Caps, stretched 2x vertically. */}
+          <svg viewBox="42 -1606 5484 1656" aria-hidden="true" focusable="false">
+            <text x="0" y="0" fontSize="1000" transform="scale(1 2)" fill="currentColor">
+              {content.heroName}
+            </text>
+          </svg>
+        </h1>
         <div className="hero-stage">
           <HeroPortrait
             still={content.heroStill}

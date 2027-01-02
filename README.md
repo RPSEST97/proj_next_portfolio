@@ -32,10 +32,13 @@ Static bilingual portfolio sample. Porcelain theme, December 2026.
 - `src/components/providers/` — theme and language state
 - `src/app/` — Next.js layout, page, and styles
 - `src/app/fonts/` — self-hosted fonts
-- `public/images/` — portrait, porcelain backgrounds, work images, and company logos
+- `public/images/` — hero still, porcelain backgrounds, work images, photos, and company logos
+- `public/videos/` — hero turnaround clips
 
 To add a carousel card, append an entry to `projects` in `src/content/draft.ts` and put its image in `public/images/work/`.
 
-To use a transparent hero video, set `heroVideo` in `src/content/draft.ts` to a VP9 alpha WebM and an HEVC alpha file, and replace `heroStill` with the clip's last frame in the same framing. The still is shown while loading, on failure, and under reduced motion.
+The hero wordmark is live text in Elsie Swash Caps (Google Fonts, SIL Open Font License; see `src/app/fonts/elsie-swash-caps-OFL.txt`), stretched 2x vertically inside an SVG in `src/components/hero-section.tsx`. If `heroName` changes, adjust that SVG's `viewBox`.
 
-Recommended hero clip: about 1280x1100 (the current 7:6 framing), 4-6 seconds, 24-30 fps, no audio, transparent background, subject centered and cropped at the chest on the bottom edge. It plays once and holds the last frame. Put `hero-turn.webm` (VP9 with alpha) and `hero-turn.mov` (HEVC with alpha, `hvc1`) in `public/videos/`.
+The hero clip is set in `heroVideo` in `src/content/draft.ts`. `webm` is VP9 with alpha. `packed` is an H.264 file with color on the left and the alpha matte on the right, which Safari draws to a WebGL canvas. The clip is a ping-pong loop that starts and ends on the front view. `heroStill` uses that same frame and framing (832x716, 24 fps) and serves as the poster while loading, on failure, and under reduced motion. An inline script in `src/components/hero-video-boot.ts` starts loading the right clip before hydration. Per-theme color grading is a CSS filter on `.hero-portrait`.
+
+Photos are 720x900 WebP files in `public/images/photos/`, listed in `aboutPhotos`. The Contact map is a keyless Google Maps embed set in `contactMap`, pinned at district level only.

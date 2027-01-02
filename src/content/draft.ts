@@ -13,8 +13,8 @@ export const draft: DraftContent = {
   switchToDark: "Switch to dark mode",
   heroName: "RAPHATSAK",
   heroLine: "What do You Desire ?",
-  heroStill: "/images/portrait.png",
-  // heroVideo: { webm: "/videos/hero-turn.webm", hevc: "/videos/hero-turn.mov" },
+  heroStill: "/images/hero-still.webp",
+  heroVideo: { webm: "/videos/hero-turn.webm", packed: "/videos/hero-turn-packed.mp4" },
   delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVER"],
   introEn:
     "Clear interfaces, reliable builds, and a design process that starts with requirements. Ease of use, a calm finish, and a steady plan come together, with the team and the client aligned in fluent Thai and English.",
@@ -97,8 +97,9 @@ export const draft: DraftContent = {
       title: "Aura",
       meta: "2025",
       description:
-        "MSc UX exploration of AI music and visuals for well-being. Survey of 26 young adults.",
+        "A compact, iPod-like music player with built-in AI and internet access. It senses your emotions, picks the next song from your playlist, and projects holograms so you can see and hear music anytime, anywhere.",
       filter: "ux",
+      href: "https://youtu.be/zdcPcpfoIrw",
       image: {
         src: "/images/work/aura.webp",
         alt: "Three views of the Aura portable music player",
@@ -113,7 +114,7 @@ export const draft: DraftContent = {
       title: "Finema",
       meta: "2022–23",
       description:
-        "B2B FinTech dashboard in Vue 3 and GoLang, with role-based access.",
+        "Finema builds privacy-preserving digital identity, verification, and trust infrastructure, helping governments and businesses deliver secure, seamless digital services.",
       filter: "fullstack",
       image: {
         src: "/images/work/finema.webp",
@@ -128,7 +129,8 @@ export const draft: DraftContent = {
       href: "https://www.verscan.com/",
       title: "Verscan",
       meta: "House of Dev",
-      description: "Asset platform. Vue.js, Node.js, PostgreSQL.",
+      description: 
+        "An asset management web app that records each asset's purchase date, condition, location, and end-of-life status, so staff can update values for year-end valuation.",
       filter: "fullstack",
       image: {
         src: "/images/work/verscan.webp",
@@ -144,7 +146,7 @@ export const draft: DraftContent = {
       title: "Bluuu",
       meta: "House of Dev",
       description:
-        "Matching and booking with bilingual login, payments, and LINE alerts.",
+        "A platform that connects customers who need a housekeeper with available housekeepers, handling search and matching to bring both sides together.",
       filter: "fullstack",
       image: {
         src: "/images/work/bluuu.webp",
@@ -160,7 +162,7 @@ export const draft: DraftContent = {
       title: "CDIO 2021",
       meta: "2021",
       description:
-        "Website for the 17th International CDIO Conference on engineering education, hosted online by Chulalongkorn University and RMUTT.",
+        "The website for the 2021 international CDIO conference on engineering education, hosted at Chulalongkorn University in Thailand, sharing conference information and news.",
       filter: "fullstack",
       image: {
         src: "/images/work/cdio2021.webp",
@@ -178,11 +180,24 @@ export const draft: DraftContent = {
     "Strategic Full-Stack Software Engineer and UX Strategist with 4+ years of experience across FinTech, B2B SaaS, marketplace, and creative technology. Vue.js, React.js, TypeScript, and GoLang/Node.js, with an MSc in User Experience Design (Merit) from the University of Portsmouth.",
   aboutBioTh:
     "นักพัฒนาซอฟต์แวร์ Full-Stack และนักออกแบบ UX/UI ที่มีประสบการณ์มากกว่า 4 ปี ในการสร้างผลิตภัณฑ์ดิจิทัลทั้งสาย FinTech, B2B SaaS, Marketplace และ Creative Tech เชี่ยวชาญด้าน Vue.js, React.js, TypeScript, GoLang และ Node.js ควบคู่กับวุฒิปริญญาโท MSc in User Experience Design (Merit) จาก University of Portsmouth",
+  aboutPhotos: [
+    {
+      src: "/images/photos/graduation-spinnaker.webp",
+      alt: "Raphatsak in graduation cap and gown, holding a scroll by the waterfront with the Spinnaker Tower behind him",
+    },
+    {
+      src: "/images/photos/graduation-guildhall.webp",
+      alt: "Raphatsak in a graduation gown, holding his cap in front of a statue outside the Guildhall",
+    },
+  ],
+  // Pin on the middle of Din Daeng district, with no specific address.
+  contactMap: {
+    embedUrl: "https://www.google.com/maps?q=13.7781,100.5592&z=14&hl=en&output=embed",
+    label: "Din Daeng, Bangkok 10400",
+    title: "Map of Din Daeng, Bangkok 10400",
+  },
   bangkokTitle: ["Based in Bangkok.", "Open to Thailand and remote roles."],
   bangkokTh: "อยู่ที่กรุงเทพ พร้อมงานในประเทศไทยและงานรีโมต",
-  splitPlaceholder: "Placeholder / Split image",
-  porcelainCaption: "White and blue porcelain",
-  porcelainCaptionTh: "มังกรบนเครื่องเคลือบ",
   coversLabel: "WHAT THE WORK COVERS",
   coversLabelTh: "ขอบเขตงาน",
   covers: [
@@ -207,7 +222,6 @@ export const draft: DraftContent = {
       th: "งานดนตรีและสื่อภาพเคลื่อนไหว",
     },
   ],
-  coveragePlaceholder: "Placeholder / Coverage image",
   piecesTitle: "From brief to a product people can use.",
   piecesSub: "Four pieces, each with a different shape.",
   piecesTh: "สี่ผลงาน คนละรูปแบบ",
@@ -291,7 +305,6 @@ export const draft: DraftContent = {
   email: "raphatsak13@gmail.com",
   alias: "Creative alias RPS EST.1997 · YouTube @RPS_rapper_",
   aliasTh: "นามแฝงงานสร้างสรรค์ RPS EST.1997",
-  contactPlaceholder: "Placeholder / Contact image",
   footerWrite: "Write to raphatsak13@gmail.com",
   footerName: ["RAPHATSAK", "SRIWATANAWORACHAI"],
   footerColumns: [
@@ -307,5 +320,4 @@ export const draft: DraftContent = {
   ],
   footerNote:
     "Design sample only. Not the live portfolio. Porcelain theme, December 2026.",
-  replaceImage: "Replace image",
 };
