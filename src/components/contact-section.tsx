@@ -6,7 +6,7 @@ export function ContactSection() {
   const { content, showEn, showTh } = useLanguage();
 
   return (
-    <section className="porcelain surface-contact" id="contact">
+    <section className="porcelain" id="contact">
       <div className="site-shell split-grid grid items-center gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
         <div>
           {showEn ? <h2 className="section-title">{content.contactTitle}</h2> : null}

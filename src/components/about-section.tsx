@@ -31,7 +31,7 @@ export function AboutSection() {
 
   return (
     <>
-      <section className="porcelain surface-about" id="about">
+      <section className="porcelain" id="about">
         <div className="site-shell py-14 text-center md:py-16">
           {showEn ? <h2 className="section-title">{content.aboutTitle}</h2> : null}
           {showTh ? (
@@ -39,7 +39,7 @@ export function AboutSection() {
               {content.aboutTh}
             </p>
           ) : null}
-          <p className="mt-4 text-xs tracking-[0.16em] text-[#2f5f9a] dark:text-[#9eb6d8]">
+          <p className="mt-4 text-xs tracking-[0.16em] text-[#2f5f9a] dark:text-[#b4cbe8]">
             {content.aboutMeta}
           </p>
           {showEn ? (
@@ -75,7 +75,7 @@ export function AboutSection() {
         </div>
       </section>
 
-      <section className="porcelain surface-covers">
+      <section className="porcelain">
         <div className="site-shell split-grid grid gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
           <div>
             <p className="cover-label">

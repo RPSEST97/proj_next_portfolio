@@ -7,7 +7,7 @@ export function ExperienceSection() {
 
   return (
     <>
-      <section className="porcelain surface-pieces">
+      <section className="porcelain">
         <div className="site-shell py-14 md:py-16">
           {showEn ? <h2 className="section-title">{content.piecesTitle}</h2> : null}
           <p className="mt-3 text-sm text-[var(--muted)]">
@@ -30,7 +30,7 @@ export function ExperienceSection() {
         </div>
       </section>
 
-      <section className="porcelain surface-companies" id="companies">
+      <section className="porcelain" id="companies">
         <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
           <div className="navy-block company-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +73,7 @@ export function ExperienceSection() {
         </div>
       </section>
 
-      <section className="porcelain surface-experience" id="experience">
+      <section className="porcelain" id="experience">
         <div className="site-shell py-14 md:py-16">
           {showEn ? (
             <h2 className="section-title">{content.experienceTitle}</h2>
@@ -88,7 +88,7 @@ export function ExperienceSection() {
               <div key={row.name} className="experience-row">
                 <h3 className="font-semibold">{row.name}</h3>
                 <p className="text-sm leading-6 text-[var(--muted)]">{row.detail}</p>
-                <p className="text-sm text-[#2f5f9a] dark:text-[#9eb6d8]">{row.years}</p>
+                <p className="text-sm text-[#2f5f9a] dark:text-[#b4cbe8]">{row.years}</p>
               </div>
             ))}
           </div>

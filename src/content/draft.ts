@@ -13,6 +13,8 @@ export const draft: DraftContent = {
   switchToDark: "Switch to dark mode",
   heroName: "RAPHATSAK",
   heroLine: "What do You Desire ?",
+  heroStill: "/images/portrait.png",
+  // heroVideo: { webm: "/videos/hero-turn.webm", hevc: "/videos/hero-turn.mov" },
   delivery: ["DISCOVER", "DEFINE", "DESIGN", "DEVELOP", "DELIVER"],
   introEn:
     "Clear interfaces, reliable builds, and a design process that starts with requirements. Ease of use, a calm finish, and a steady plan come together, with the team and the client aligned in fluent Thai and English.",
@@ -107,6 +109,7 @@ export const draft: DraftContent = {
     },
     {
       id: "finema",
+      href: "https://www.finema.co/",
       title: "Finema",
       meta: "2022–23",
       description:
@@ -122,6 +125,7 @@ export const draft: DraftContent = {
     },
     {
       id: "verscan",
+      href: "https://www.verscan.com/",
       title: "Verscan",
       meta: "House of Dev",
       description: "Asset platform. Vue.js, Node.js, PostgreSQL.",
@@ -136,6 +140,7 @@ export const draft: DraftContent = {
     },
     {
       id: "bluuu",
+      href: "https://bluuu.co/en/",
       title: "Bluuu",
       meta: "House of Dev",
       description:
@@ -144,6 +149,22 @@ export const draft: DraftContent = {
       image: {
         src: "/images/work/bluuu.webp",
         alt: "Bluuu home cleaning booking website",
+        width: 1100,
+        height: 688,
+        position: "center top",
+      },
+    },
+    {
+      id: "cdio2021",
+      href: "https://cdio2021.chula.ac.th/",
+      title: "CDIO 2021",
+      meta: "2021",
+      description:
+        "Website for the 17th International CDIO Conference on engineering education, hosted online by Chulalongkorn University and RMUTT.",
+      filter: "fullstack",
+      image: {
+        src: "/images/work/cdio2021.webp",
+        alt: "Website of the 17th International CDIO Conference",
         width: 1100,
         height: 688,
         position: "center top",

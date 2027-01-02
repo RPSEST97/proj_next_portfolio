@@ -1,9 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
+import { ProcessOrnament } from "@/components/process-art";
 import { useLanguage } from "@/components/providers/language-provider";
 import type { WorkFilter } from "@/content";
+
+function CardShell({ href, children }: { href?: string; children: ReactNode }) {
+  return href ? (
+    <a className="work-shell" href={href} target="_blank" rel="noopener noreferrer" draggable={false}>
+      {children}
+    </a>
+  ) : (
+    <div className="work-shell">{children}</div>
+  );
+}
 
 export function WorkSection() {
   const { content, showEn, showTh } = useLanguage();
@@ -11,6 +22,7 @@ export function WorkSection() {
   const [view, setView] = useState({ progress: 1, atStart: true, atEnd: true });
   const trackRef = useRef<HTMLUListElement>(null);
   const drag = useRef<{ x: number; left: number } | null>(null);
+  const dragged = useRef(false);
 
   const projects = content.projects.filter(
     (project) => filter === "all" || project.filter === filter,
@@ -76,20 +88,29 @@ export function WorkSection() {
 
   // Touch and trackpads use native scrolling; this adds mouse dragging.
   const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
+    dragged.current = false;
     if (event.pointerType !== "mouse" || event.button !== 0) return;
-    const track = event.currentTarget;
-    drag.current = { x: event.clientX, left: track.scrollLeft };
-    track.setPointerCapture(event.pointerId);
-    track.dataset.dragging = "true";
+    drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
   };
 
   const onPointerMove = (event: PointerEvent<HTMLUListElement>) => {
     if (!drag.current) return;
+    if (!dragged.current) {
+      if (Math.abs(event.clientX - drag.current.x) < 6) return;
+      // Capture only once dragging starts, so a plain click still reaches the link.
+      dragged.current = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      event.currentTarget.dataset.dragging = "true";
+    }
     event.currentTarget.scrollLeft = drag.current.left + drag.current.x - event.clientX;
   };
 
   const onPointerUp = (event: PointerEvent<HTMLUListElement>) => {
     if (!drag.current) return;
+    if (!dragged.current) {
+      drag.current = null;
+      return;
+    }
     const track = event.currentTarget;
     const delta = drag.current.x - event.clientX;
     const step = stepSize() || 1;
@@ -110,10 +131,19 @@ export function WorkSection() {
     window.setTimeout(release, 500);
   };
 
+  const onClickCapture = (event: MouseEvent<HTMLUListElement>) => {
+    // event.detail is 0 for keyboard activation, which is never a drag.
+    if (dragged.current && event.detail > 0) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    dragged.current = false;
+  };
+
   return (
     <section className="work-section" id="work">
       <div className="site-shell py-14 md:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+        <div className="work-head">
           <div>
             {showEn ? <h2 className="section-title work-heading">{content.workTitle}</h2> : null}
             {showTh ? (
@@ -122,7 +152,8 @@ export function WorkSection() {
               </p>
             ) : null}
           </div>
-          <div className="filter-row flex flex-wrap gap-2">
+          <ProcessOrnament />
+          <div className="filter-row flex flex-wrap justify-center gap-x-6 gap-y-2">
             {content.filters.map((item) => (
               <button
                 key={item.id}
@@ -154,6 +185,11 @@ export function WorkSection() {
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerUp}
+            onPointerLeave={(event) => {
+              if (!dragged.current) onPointerUp(event);
+            }}
+            onClickCapture={onClickCapture}
+            onDragStart={(event) => event.preventDefault()}
           >
             {projects.map((project, index) => (
               <li
@@ -162,31 +198,40 @@ export function WorkSection() {
                 aria-roledescription="slide"
                 aria-label={`${index + 1} / ${total}: ${project.title}`}
               >
-                <div className="work-face">
-                  {project.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      width={project.image.width}
-                      height={project.image.height}
-                      loading="lazy"
-                      draggable={false}
-                      style={{ objectPosition: project.image.position }}
-                    />
-                  ) : (
-                    project.title
-                  )}
-                </div>
-                <div className="work-body">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <h3 className="font-heading text-3xl font-semibold">{project.title}</h3>
-                    <p className="work-meta">{project.meta}</p>
+                <CardShell href={project.href}>
+                  <div className="work-face">
+                    {project.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        width={project.image.width}
+                        height={project.image.height}
+                        loading="lazy"
+                        draggable={false}
+                        style={{ objectPosition: project.image.position }}
+                      />
+                    ) : (
+                      project.title
+                    )}
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
-                    {project.description}
-                  </p>
-                </div>
+                  <div className="work-body">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                      <h3 className="work-title">
+                        {project.title}
+                        {project.href ? (
+                          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                            <path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                          </svg>
+                        ) : null}
+                      </h3>
+                      <p className="work-meta">{project.meta}</p>
+                    </div>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                      {project.description}
+                    </p>
+                  </div>
+                </CardShell>
               </li>
             ))}
           </ul>
