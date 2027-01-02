@@ -285,86 +285,85 @@ function Carousel({
         onClickCapture={onClickCapture}
         onDragStart={(event) => event.preventDefault()}
       >
-        <div className={styles.sizer} aria-hidden="true" />
-        <ul className={styles.track}>
-          {Array.from({ length: slots }, (_, slot) => {
-            const item = items[slot % count];
-            return (
-              <li
-                key={slot}
-                ref={(node) => {
-                  cards.current[slot] = node;
-                }}
-                className={styles.card}
-                style={cardStyle(offsetOf(slot, 0, slots))}
-                aria-hidden="true"
-                onClick={() => {
-                  const delta = Math.round(offsetOf(slot, motion.current.target, slots));
-                  if (delta) move(delta);
-                }}
-              >
-                <div className={styles.face}>
-                  {item.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={item.image.src}
-                      alt=""
-                      width={item.image.width}
-                      height={item.image.height}
-                      loading="lazy"
-                      draggable={false}
-                      style={{ objectPosition: item.image.position }}
-                    />
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className={styles.overlay}>
-          <div className={styles.captions}>
-            {items.map((item, index) => {
-              const isActive = index === active;
+        <div className={styles.viewport}>
+          <ul className={styles.track}>
+            {Array.from({ length: slots }, (_, slot) => {
+              const item = items[slot % count];
               return (
-                <div
-                  key={item.id}
-                  className={styles.caption}
-                  data-active={isActive}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${count}: ${item.title}`}
-                  aria-hidden={!isActive}
-                  inert={!isActive}
+                <li
+                  key={slot}
+                  ref={(node) => {
+                    cards.current[slot] = node;
+                  }}
+                  className={styles.card}
+                  style={cardStyle(offsetOf(slot, 0, slots))}
+                  aria-hidden="true"
+                  onClick={() => {
+                    const delta = Math.round(offsetOf(slot, motion.current.target, slots));
+                    if (delta) move(delta);
+                  }}
                 >
-                  <h3 className={styles.title}>{item.title}</h3>
-                  <span className={styles.rule} aria-hidden="true" />
-                  {item.subtitle || item.meta ? (
-                    <p className={styles.subtitle}>
-                      {item.meta ? <span className={styles.meta}>{item.meta}</span> : null}
-                      {item.subtitle}
-                    </p>
-                  ) : null}
-                  {item.image ? <span className="sr-only">{item.image.alt}</span> : null}
-                  {item.href ? (
-                    <a
-                      className={styles.action}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      draggable={false}
-                      aria-label={`${actionLabel}: ${item.title} (opens in a new tab)`}
-                    >
-                      {actionLabel}
-                      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                        <path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                      </svg>
-                    </a>
-                  ) : null}
-                </div>
+                  <div className={styles.face}>
+                    {item.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={item.image.src}
+                        alt=""
+                        width={item.image.width}
+                        height={item.image.height}
+                        loading="lazy"
+                        draggable={false}
+                        style={{ objectPosition: item.image.position }}
+                      />
+                    ) : null}
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
+        </div>
+
+        <div className={styles.captions}>
+          {items.map((item, index) => {
+            const isActive = index === active;
+            return (
+              <div
+                key={item.id}
+                className={styles.caption}
+                data-active={isActive}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${count}: ${item.title}`}
+                aria-hidden={!isActive}
+                inert={!isActive}
+              >
+                <h3 className={styles.title}>{item.title}</h3>
+                <span className={styles.rule} aria-hidden="true" />
+                {item.subtitle || item.meta ? (
+                  <p className={styles.subtitle}>
+                    {item.meta ? <span className={styles.meta}>{item.meta}</span> : null}
+                    {item.subtitle}
+                  </p>
+                ) : null}
+                {item.image ? <span className="sr-only">{item.image.alt}</span> : null}
+                {item.href ? (
+                  <a
+                    className={styles.action}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    draggable={false}
+                    aria-label={`${actionLabel}: ${item.title} (opens in a new tab)`}
+                  >
+                    {actionLabel}
+                    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                      <path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                    </svg>
+                  </a>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
       </div>
 
