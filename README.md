@@ -37,6 +37,6 @@ Static bilingual portfolio sample. Porcelain theme, December 2026.
 
 To add a carousel card, append an entry to `projects` in `src/content/draft.ts` and put its image in `public/images/work/`.
 
-The hero clip is set in `heroVideo` in `src/content/draft.ts`. `webm` is VP9 with alpha. `packed` is an H.264 file with color on the left and the alpha matte on the right, which Safari draws to a WebGL canvas. The clip plays once and holds its last frame. `heroStill` uses that same frame and framing (1040x896) and is shown while loading, on failure, and under reduced motion.
+The hero clip is set in `heroVideo` in `src/content/draft.ts`. `webm` is VP9 with alpha. `packed` is an H.264 file with color on the left and the alpha matte on the right, which Safari draws to a WebGL canvas. The clip is a ping-pong loop that starts and ends on the front view. `heroStill` uses that same frame and framing (1040x896) and is shown while loading, on failure, and under reduced motion. Per-theme color grading is a CSS filter on `.hero-portrait`.
 
 Photos are 720x900 WebP files in `public/images/photos/`, listed in `aboutPhotos` and `contactPhoto`.

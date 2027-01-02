@@ -129,11 +129,10 @@ export function HeroPortrait({ still, alt, video }: Props) {
     };
     const tick = () => {
       render();
-      if (active && !element.ended) frame = requestAnimationFrame(tick);
+      if (active) frame = requestAnimationFrame(tick);
     };
 
     element.muted = true;
-    element.addEventListener("ended", render);
     element
       .play()
       .then(() => {
@@ -146,7 +145,6 @@ export function HeroPortrait({ still, alt, video }: Props) {
     return () => {
       active = false;
       cancelAnimationFrame(frame);
-      element.removeEventListener("ended", render);
     };
   }, [source]);
 
@@ -167,6 +165,7 @@ export function HeroPortrait({ still, alt, video }: Props) {
           ref={ref}
           src={source.src}
           autoPlay
+          loop
           muted
           playsInline
           preload="auto"
