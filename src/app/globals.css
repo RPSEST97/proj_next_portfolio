@@ -128,35 +128,41 @@ html:not(.dark) .hero-shell {
     );
 }
 
+.hero-shell {
+  --wordmark-w: max(min(96vw, 1500px, 130svh), min(96vw, 560px));
+}
+
 .hero-name {
   position: relative;
   z-index: 0;
-  margin: 0.6rem 0 0;
-  padding-top: 0.04em;
-  font-family: var(--font-display), serif;
-  padding-right: 0.24em;
-  font-size: min(15.8vw, 16rem);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  text-align: center;
-  white-space: nowrap;
+  width: var(--wordmark-w);
+  margin: clamp(0.75rem, 1.6vw, 1.5rem) auto 0;
+  font-family: var(--font-wordmark), serif;
+  font-weight: 400;
   color: inherit;
+}
+
+.hero-name svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .hero-stage {
   position: relative;
   z-index: 1;
-  /* Keep the crown below the crossbar of the "A" so the head reads as whole. */
-  margin-top: max(-5.5vw, -5.5rem);
+  /* The head overlaps the lower part of the wordmark, as in the design. */
+  margin-top: calc(var(--wordmark-w) * -0.11);
 }
 
 .hero-portrait {
   position: relative;
   z-index: 1;
-  width: min(640px, 70vw);
+  width: min(640px, 70vw, max(420px, 62svh));
   margin-inline: auto;
   /* On the wrapper so the still, video, and canvas share one grade. */
-  filter: brightness(0.97) saturate(0.95) drop-shadow(0 0 8px rgb(255 255 255 / 0.5)) drop-shadow(0 10px 24px rgb(22 52 92 / 0.14));
+  filter: brightness(0.97) saturate(0.95) drop-shadow(0 0 10px rgb(255 255 255 / 0.7)) drop-shadow(0 10px 24px rgb(22 52 92 / 0.14));
 }
 
 .dark .hero-portrait {
@@ -177,6 +183,20 @@ html:not(.dark) .hero-shell {
   height: 100%;
   object-fit: contain;
   object-position: bottom;
+}
+
+.hero-portrait video:not(.hero-packed-source),
+.hero-portrait canvas {
+  opacity: 0;
+}
+
+.hero-portrait[data-playing] img {
+  opacity: 0;
+}
+
+.hero-portrait[data-playing] video:not(.hero-packed-source),
+.hero-portrait[data-playing] canvas {
+  opacity: 1;
 }
 
 .hero-line {
@@ -696,10 +716,6 @@ html:not(.dark) .hero-line {
 }
 
 @media (max-width: 900px) {
-  .hero-stage {
-    margin-top: -4vw;
-  }
-
   .skill-grid,
   .detail-grid {
     grid-template-columns: 1fr 1fr;
@@ -729,7 +745,7 @@ html:not(.dark) .hero-line {
   }
 
   .hero-stage {
-    margin-top: -5vw;
+    margin-top: calc(var(--wordmark-w) * -0.1);
   }
 
   .hero-portrait {

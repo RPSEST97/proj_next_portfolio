@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
+import { attachHeroVideo, heroVideoBootScript } from "@/components/hero-video-boot";
 import type { HeroVideo } from "@/content/types";
 
 type Props = {
@@ -8,21 +10,6 @@ type Props = {
   alt: string;
   video?: HeroVideo;
 };
-
-type Source = { src: string; packed: boolean };
-
-function pickSource(video: HeroVideo): Source | null {
-  const probe = document.createElement("video");
-  // WebKit (Safari and every iOS browser) drops WebM alpha, so it gets a packed matte.
-  const webkit = navigator.vendor.startsWith("Apple");
-  if (!webkit && probe.canPlayType('video/webm; codecs="vp9"')) {
-    return { src: video.webm, packed: false };
-  }
-  if (probe.canPlayType('video/mp4; codecs="avc1.640028"')) {
-    return { src: video.packed, packed: true };
-  }
-  return null;
-}
 
 /** Draws a side-by-side clip (color on the left, matte on the right) with transparency. */
 function createUnpacker(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
@@ -83,103 +70,122 @@ function createUnpacker(canvas: HTMLCanvasElement, video: HTMLVideoElement) {
 }
 
 export function HeroPortrait({ still, alt, video }: Props) {
-  const [source, setSource] = useState<Source | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
-    if (!video) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      setPlaying(false);
-      setSource(motion.matches ? null : pickSource(video));
-    };
-    update();
-    motion.addEventListener("change", update);
-    return () => motion.removeEventListener("change", update);
-  }, [video]);
+  preload(still, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
+    const wrap = wrapRef.current;
     const element = ref.current;
-    if (!source || !element) return;
-    let active = true;
-    let frame = 0;
-    const fail = () => {
-      if (!active) return;
-      setPlaying(false);
-      setSource(null);
+    const canvas = canvasRef.current;
+    if (!video || !wrap || !element || !canvas) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop = () => {};
+
+    const reset = () => {
+      wrap.removeAttribute("data-playing");
+      element.pause();
+      element.removeAttribute("src");
+      element.removeAttribute("data-mode");
+      element.removeAttribute("class");
+      element.autoplay = false;
+      element.load();
     };
 
-    let draw: (() => boolean) | null = null;
-    if (source.packed) {
-      draw = canvasRef.current ? createUnpacker(canvasRef.current, element) : null;
-      if (!draw) {
+    const start = () => {
+      if (!element.hasAttribute("data-mode")) attachHeroVideo(element, video.webm, video.packed);
+      const mode = element.getAttribute("data-mode");
+      if (!mode) return;
+
+      let active = true;
+      let frame = 0;
+      const reveal = () => wrap.setAttribute("data-playing", "");
+      stop = () => {
+        active = false;
+        cancelAnimationFrame(frame);
+        element.removeEventListener("error", fail);
+        element.removeEventListener("playing", reveal);
+      };
+      function fail() {
+        if (!active) return;
+        stop();
+        reset();
+      }
+      if (element.error) {
         fail();
         return;
       }
-    }
+      element.addEventListener("error", fail);
 
-    const render = () => {
-      try {
-        if (draw?.()) setPlaying(true);
-      } catch {
-        fail();
+      let draw: (() => boolean) | null = null;
+      if (mode === "packed") {
+        draw = createUnpacker(canvas, element);
+        if (!draw) {
+          fail();
+          return;
+        }
+      } else {
+        element.addEventListener("playing", reveal);
       }
-    };
-    const tick = () => {
-      render();
-      if (active) frame = requestAnimationFrame(tick);
+
+      const tick = () => {
+        try {
+          if (draw?.()) reveal();
+        } catch {
+          fail();
+        }
+        if (active) frame = requestAnimationFrame(tick);
+      };
+
+      element.muted = true;
+      element
+        .play()
+        .then(() => {
+          if (!active) return;
+          if (draw) tick();
+          else reveal();
+        })
+        .catch(fail);
     };
 
-    element.muted = true;
-    element
-      .play()
-      .then(() => {
-        if (!active) return;
-        if (draw) tick();
-        else setPlaying(true);
-      })
-      .catch(fail);
-
+    const update = () => {
+      stop();
+      reset();
+      start();
+    };
+    start();
+    motion.addEventListener("change", update);
     return () => {
-      active = false;
-      cancelAnimationFrame(frame);
+      stop();
+      motion.removeEventListener("change", update);
     };
-  }, [source]);
+  }, [video]);
 
   return (
-    <div className="hero-portrait">
+    // The inline script below may mark this wrapper and the video before hydration.
+    <div className="hero-portrait" ref={wrapRef} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={still}
-        alt={alt}
-        width={1040}
-        height={896}
-        fetchPriority="high"
-        style={playing ? { opacity: 0 } : undefined}
-      />
-      {source ? (
-        <video
-          key={source.src}
-          ref={ref}
-          src={source.src}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className={source.packed ? "hero-packed-source" : undefined}
-          style={source.packed ? undefined : { opacity: playing ? 1 : 0 }}
-          onError={() => {
-            setPlaying(false);
-            setSource(null);
-          }}
-        />
-      ) : null}
-      {source?.packed ? (
-        <canvas ref={canvasRef} aria-hidden="true" style={{ opacity: playing ? 1 : 0 }} />
+      <img src={still} alt={alt} width={1040} height={896} fetchPriority="high" />
+      {video ? (
+        <>
+          <video
+            ref={ref}
+            poster={still}
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            suppressHydrationWarning
+          />
+          <script
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{ __html: heroVideoBootScript(video) }}
+          />
+          <canvas ref={canvasRef} aria-hidden="true" />
+        </>
       ) : null}
     </div>
   );
