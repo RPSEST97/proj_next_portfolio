@@ -32,6 +32,10 @@ const STEP_DURATION = 520;
 const MIN_SLOTS = 8;
 const GAP = 0.34;
 const TOUCH_STEP_DURATION = 700;
+/** Touch distances in pixels: where a drag starts and where a release changes card. */
+const TOUCH_SLOP = 8;
+const TOUCH_SWIPE = 28;
+const TOUCH_SNAP_DURATION = 560;
 /** Idle time after the last interaction before autoplay resumes. */
 const AUTOPLAY_RESUME = 8000;
 /** Quiet time that ends one wheel gesture, including trackpad momentum. */
@@ -117,7 +121,7 @@ function Carousel({
   const ringRef = useRef<HTMLUListElement>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
   const motion = useRef({ position: 0, target: 0, frame: 0, lastInput: -Infinity });
-  const drag = useRef<{ id: number; x: number; y: number; from: number; start: number; step: number; moved: boolean; touch: boolean } | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number; from: number; start: number; step: number; moved: boolean; touch: boolean; dx: number } | null>(null);
   const suppressClick = useRef(false);
   const hadFocus = useRef(false);
 
@@ -329,9 +333,10 @@ function Carousel({
       y: event.clientY,
       from: motion.current.position,
       start: Math.round(motion.current.target),
-      step: touch ? Math.max(200, width) : Math.max(130, width * 0.8),
+      step: touch ? Math.max(140, width * 0.75) : Math.max(130, width * 0.8),
       moved: false,
       touch,
+      dx: 0,
     };
   };
 
@@ -339,14 +344,15 @@ function Carousel({
     const state = drag.current;
     if (!state || state.id !== event.pointerId) return;
     const dx = event.clientX - state.x;
+    state.dx = dx;
     if (!state.moved) {
       const dy = Math.abs(event.clientY - state.y);
       if (state.touch) {
-        if (dy > 10 && dy >= Math.abs(dx)) {
+        if (dy > 10 && dy > Math.abs(dx)) {
           drag.current = null;
           return;
         }
-        if (Math.abs(dx) < 16 || Math.abs(dx) < dy * 1.5) return;
+        if (Math.abs(dx) < TOUCH_SLOP || Math.abs(dx) < dy) return;
       } else if (Math.abs(dx) < 8 || Math.abs(dx) < dy) return;
       // Capture only once dragging starts, so a plain click still reaches the link.
       state.moved = true;
@@ -366,16 +372,29 @@ function Carousel({
     const state = drag.current;
     if (!state || state.id !== event.pointerId) return;
     drag.current = null;
+    const cancelled = event.type === "pointercancel";
+    if (state.touch) {
+      // A cancelled pointer may report no position, so use the last one seen.
+      const dx = cancelled ? state.dx : event.clientX - state.x;
+      // A quick flick can end before any move event arrives.
+      const swiped = state.moved || (!cancelled && Math.abs(dx) > Math.abs(event.clientY - state.y));
+      const step = swiped && Math.abs(dx) >= TOUCH_SWIPE ? (dx < 0 ? 1 : -1) : 0;
+      if (!state.moved && !step) return;
+      suppressClick.current = true;
+      delete event.currentTarget.dataset.dragging;
+      motion.current.lastInput = performance.now();
+      tween(state.start + step, TOUCH_SNAP_DURATION, easeOut);
+      return;
+    }
     if (!state.moved) return;
     delete event.currentTarget.dataset.dragging;
-    if (event.type === "pointercancel") {
+    if (cancelled) {
       goTo(state.start);
       return;
     }
     const dx = event.clientX - state.x;
     let target = Math.round(state.from - dx / state.step);
-    if (state.touch) target = state.start;
-    if (target === state.start && Math.abs(dx) > (state.touch ? 50 : 40)) target += dx < 0 ? 1 : -1;
+    if (target === state.start && Math.abs(dx) > 40) target += dx < 0 ? 1 : -1;
     goTo(target);
   };
 
@@ -436,7 +455,7 @@ function Carousel({
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onPointerLeave={() => {
-            if (!drag.current?.moved) drag.current = null;
+            if (drag.current && !drag.current.moved && !drag.current.touch) drag.current = null;
           }}
           onClickCapture={onClickCapture}
           onDragStart={(event) => event.preventDefault()}
