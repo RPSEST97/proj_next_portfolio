@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import type { WorkFilter } from "@/content";
 
 export function WorkSection() {
-  const { content, showEn, showTh } = useLanguage();
+  const { content } = useLanguage();
   const [filter, setFilter] = useState<WorkFilter>("all");
 
   const items = useMemo(
@@ -30,12 +30,7 @@ export function WorkSection() {
       <div className="site-shell">
       <div className="work-head">
         <div>
-          {showEn ? <h2 className="section-title work-heading">{content.workTitle}</h2> : null}
-          {showTh ? (
-            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
-              {content.workTh}
-            </p>
-          ) : null}
+          <h2 className="section-title work-heading">{content.workTitle}</h2>
         </div>
         <ProcessOrnament />
         <div className="filter-row flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -57,9 +52,11 @@ export function WorkSection() {
       <Carousel3D
         items={items}
         label={content.workTitle}
-        previousLabel="Previous project"
-        nextLabel="Next project"
-        emptyLabel="No projects in this category yet."
+        actionLabel={content.carousel.action}
+        previousLabel={content.carousel.previous}
+        nextLabel={content.carousel.next}
+        emptyLabel={content.carousel.empty}
+        a11y={content.carousel}
       />
     </section>
   );

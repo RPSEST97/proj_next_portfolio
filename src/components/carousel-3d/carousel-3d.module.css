@@ -406,3 +406,20 @@
 .stage[data-movable="false"] {
   --c3-lift: 0px;
 }
+
+:global(html[lang="th"]) .root {
+  --c3-body-font: var(--font-thai);
+}
+
+:global(html[lang="th"]) .subtitle {
+  font-size: clamp(0.92rem, 1.5cqw, 1.05rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+:global(html[lang="th"]) .action {
+  font-family: var(--font-thai);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}

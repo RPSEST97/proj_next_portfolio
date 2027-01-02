@@ -3,17 +3,15 @@
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function ExperienceSection() {
-  const { content, showEn, showTh } = useLanguage();
+  const { content } = useLanguage();
 
   return (
     <>
       <section className="porcelain">
         <div className="site-shell py-14 md:py-16">
-          {showEn ? <h2 className="section-title">{content.piecesTitle}</h2> : null}
+          <h2 className="section-title">{content.piecesTitle}</h2>
           <p className="mt-3 text-sm text-[var(--muted)]">
-            {showEn ? content.piecesSub : null}
-            {showEn && showTh ? " · " : null}
-            {showTh ? <span lang="th">{content.piecesTh}</span> : null}
+            {content.piecesSub}
           </p>
           <div className="detail-grid mt-8">
             {content.details.map((item) => (
@@ -45,11 +43,6 @@ export function ExperienceSection() {
             <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
               {content.finemaDetail}
             </p>
-            {showTh ? (
-              <p className="mt-2 text-sm thai" lang="th">
-                {content.finemaPlace}
-              </p>
-            ) : null}
           </div>
         </div>
         <div className="site-shell grid items-center gap-8 py-8 md:grid-cols-2">
@@ -60,11 +53,6 @@ export function ExperienceSection() {
               </p>
             ))}
             <p className="mt-3 text-sm text-[var(--muted)]">{content.houseDetail}</p>
-            {showTh ? (
-              <p className="mt-2 text-sm thai" lang="th">
-                {content.housePlace}
-              </p>
-            ) : null}
           </div>
           <div className="navy-block company-block max-md:order-first">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -75,14 +63,7 @@ export function ExperienceSection() {
 
       <section className="porcelain" id="experience">
         <div className="site-shell py-14 md:py-16">
-          {showEn ? (
-            <h2 className="section-title">{content.experienceTitle}</h2>
-          ) : null}
-          {showTh ? (
-            <p className={showEn ? "section-th" : "section-title thai"} lang="th">
-              {content.experienceTh}
-            </p>
-          ) : null}
+          <h2 className="section-title">{content.experienceTitle}</h2>
           <div className="mt-8">
             {content.experience.map((row) => (
               <div key={row.name} className="experience-row">

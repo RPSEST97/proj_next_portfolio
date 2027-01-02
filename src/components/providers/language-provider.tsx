@@ -9,63 +9,50 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { draft, type Locale } from "@/content";
-
-const STORAGE_KEY = "portfolio-locale";
+import { contentByLocale, type DraftContent, type Locale } from "@/content";
+import { detectLocale, LOCALE_STORAGE_KEY } from "./locale-boot";
 
 type LanguageContextValue = {
   locale: Locale;
-  content: typeof draft;
+  content: DraftContent;
   setLocale: (locale: Locale) => void;
-  cycleLocale: () => void;
-  showEn: boolean;
-  showTh: boolean;
+  toggleLocale: () => void;
 };
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-const order: Locale[] = ["both", "en", "th"];
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("both");
+  const [locale, setLocaleState] = useState<Locale>("en");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    // English only for now. Thai copy stays in the content files for later.
-    setLocaleState("en");
+    setLocaleState(detectLocale(LOCALE_STORAGE_KEY));
+    setReady(true);
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = "en";
-    document.title = "Raphatsak Sriwatanaworachai";
-    window.localStorage.setItem(STORAGE_KEY, "en");
-  }, [locale]);
+    if (!ready) return;
+    document.documentElement.lang = locale;
+    document.documentElement.removeAttribute("data-locale-pending");
+  }, [locale, ready]);
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // Storage can be blocked; the choice still applies for this visit.
+    }
   }, []);
 
-  const cycleLocale = useCallback(() => {
-    setLocaleState((current) => {
-      const index = order.indexOf(current);
-      return order[(index + 1) % order.length];
-    });
-  }, []);
+  const toggleLocale = useCallback(() => setLocale(locale === "en" ? "th" : "en"), [locale, setLocale]);
 
   const value = useMemo(
-    () => ({
-      locale,
-      content: draft,
-      setLocale,
-      cycleLocale,
-      showEn: true,
-      showTh: false,
-    }),
-    [locale, setLocale, cycleLocale],
+    () => ({ locale, content: contentByLocale[locale], setLocale, toggleLocale }),
+    [locale, setLocale, toggleLocale],
   );
 
-  return (
-    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
-  );
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {

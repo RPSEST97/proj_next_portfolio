@@ -1,13 +1,26 @@
-export type Locale = "both" | "en" | "th";
+export type Locale = "en" | "th";
 
 export type WorkFilter = "all" | "ux" | "fullstack";
 
-/** Transparent turnaround clip. Both files share the still's framing. */
-export type HeroVideo = {
-  /** VP9 with alpha, for Chrome, Edge, and Firefox. */
-  webm: string;
-  /** H.264 with color on the left and the alpha matte on the right, drawn to a canvas in Safari. */
-  packed: string;
+/** Transparent animated WebP turnaround. Both files share the still's framing. */
+export type HeroAnimation = {
+  /** For phones. */
+  small: string;
+  /** For tablets and desktops. */
+  large: string;
+};
+
+export type CarouselCopy = {
+  action: string;
+  previous: string;
+  next: string;
+  empty: string;
+  role: string;
+  slideRole: string;
+  hint: string;
+  /** Joins a position and a total, as in "1 of 5". */
+  of: string;
+  newTab: string;
 };
 
 /** A 720x900 (4:5) photograph. */
@@ -44,7 +57,6 @@ export type ProcessStep = {
   number: string;
   title: string;
   detail: string;
-  th: string;
 };
 
 export type SkillCard = {
@@ -56,7 +68,6 @@ export type SkillCard = {
 export type CoverItem = {
   title: string;
   detail: string;
-  th: string;
 };
 
 export type ExperienceRow = {
@@ -71,7 +82,10 @@ export type DraftContent = {
   close: string;
   workLink: string;
   contactLink: string;
-  languageLabel: string;
+  languageCode: string;
+  languageSwitch: string;
+  navLabel: string;
+  themeToggle: string;
   themeLight: string;
   themeDark: string;
   switchToLight: string;
@@ -79,55 +93,44 @@ export type DraftContent = {
   heroName: string;
   heroLine: string;
   heroStill: string;
-  heroVideo?: HeroVideo;
+  heroAnimation?: HeroAnimation;
   delivery: string[];
-  introEn: string;
-  introTh: string[];
+  intro: string;
   processTitle: string;
-  processTh: string;
+  /** Trailing part of processTitle set in the accent style. */
+  processAccent: string;
   steps: ProcessStep[];
-  researchTitle: string;
   researchLine: string;
+  researchLineEnd: string;
   researchSub: string;
-  researchTh: string;
   skills: SkillCard[];
   workTitle: string;
-  workTh: string;
+  carousel: CarouselCopy;
   filters: { id: WorkFilter; label: string }[];
   projects: WorkCard[];
   aboutTitle: string;
-  aboutTh: string;
   aboutMeta: string;
-  aboutEn: string;
-  aboutBioTh: string;
+  aboutBio: string;
   aboutPhotos: Photo[];
   contactMap: { embedUrl: string; label: string; title: string };
   bangkokTitle: string[];
-  bangkokTh: string;
   coversLabel: string;
-  coversLabelTh: string;
   covers: CoverItem[];
   piecesTitle: string;
   piecesSub: string;
-  piecesTh: string;
   details: DetailCard[];
   finemaLogo: string;
   houseLogo: string;
   finemaRole: string[];
   finemaDetail: string;
-  finemaPlace: string;
   houseRole: string[];
   houseDetail: string;
-  housePlace: string;
   experienceTitle: string;
-  experienceTh: string;
   experience: ExperienceRow[];
   contactTitle: string;
-  contactTh: string;
   contactLocation: string;
   email: string;
   alias: string;
-  aliasTh: string;
   footerWrite: string;
   footerName: string[];
   footerColumns: { title: string; items: string[] }[];

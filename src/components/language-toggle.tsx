@@ -1,0 +1,23 @@
+"use client";
+
+import { useLanguage } from "@/components/providers/language-provider";
+
+export function LanguageToggle() {
+  const { content, toggleLocale } = useLanguage();
+
+  return (
+    <button
+      type="button"
+      className="header-btn lang-toggle"
+      aria-label={content.languageSwitch}
+      title={content.languageSwitch}
+      onClick={toggleLocale}
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z" />
+      </svg>
+      <span aria-hidden="true">{content.languageCode}</span>
+    </button>
+  );
+}

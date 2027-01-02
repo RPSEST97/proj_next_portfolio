@@ -20,7 +20,7 @@ export function ThemeToggle({
   const isDark = mounted && resolvedTheme === "dark";
   const label =
     variant === "footer"
-      ? "Light / Dark"
+      ? content.themeToggle
       : isDark
         ? content.themeDark
         : content.themeLight;
