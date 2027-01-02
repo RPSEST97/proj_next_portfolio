@@ -22,25 +22,29 @@ type Props = {
   previousLabel?: string;
   nextLabel?: string;
   emptyLabel?: string;
-  /** Rotate the ring as the page scrolls. */
-  scrollDriven?: boolean;
-  /** Space in pixels kept clear above the pinned ring, for a fixed header. */
-  stickyOffset?: number;
+  /** Step the ring with the mouse wheel while the pointer is over the cards. */
+  wheelDriven?: boolean;
+  /** Milliseconds between automatic steps. 0 turns autoplay off. */
+  autoplay?: number;
 };
 
 const STEP_DURATION = 520;
-const SNAP_DURATION = 420;
-const SNAP_DELAY = 140;
 const MIN_SLOTS = 8;
 const GAP = 0.34;
-const SCROLL_PER_STEP = 170;
-const MAX_SCROLL_STEPS = 6;
+const TOUCH_STEP_DURATION = 700;
+/** Idle time after the last interaction before autoplay resumes. */
+const AUTOPLAY_RESUME = 8000;
+/** Quiet time that ends one wheel gesture, including trackpad momentum. */
+const WHEEL_QUIET = 220;
+const WHEEL_COOLDOWN = 650;
+const WHEEL_THRESHOLD = 20;
 
 const wrap = (value: number, size: number) => ((value % size) + size) % size;
 const pad = (value: number) => String(value).padStart(2, "0");
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const easeCalm = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /** Items repeat around the ring until it is full. */
@@ -73,6 +77,12 @@ function slotStyle(slot: number, position: number, slots: number) {
   };
 }
 
+/** Touch drags reach at most one card either way. */
+function dragPosition(state: { from: number; start: number; step: number; touch: boolean }, dx: number) {
+  const position = state.from - dx / state.step;
+  return state.touch ? clamp(position, state.start - 1, state.start + 1) : position;
+}
+
 export function Carousel3D(props: Props) {
   if (props.items.length === 0) {
     return (
@@ -91,24 +101,23 @@ function Carousel({
   actionLabel = "View Case",
   previousLabel = "Previous slide",
   nextLabel = "Next slide",
-  scrollDriven = true,
-  stickyOffset = 0,
+  wheelDriven = true,
+  autoplay = 6000,
 }: Props) {
   const id = useId();
   const count = items.length;
   const slots = slotCount(count);
   const canMove = count > 1;
-  const scrollSteps = Math.min(count, MAX_SCROLL_STEPS);
 
   const [active, setActive] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLUListElement>(null);
   const cards = useRef<(HTMLLIElement | null)[]>([]);
-  // target = base + scrolled, so manual moves and page scroll add up.
-  const motion = useRef({ position: 0, target: 0, base: 0, scrolled: 0, frame: 0, snap: 0 });
-  const drag = useRef<{ id: number; x: number; y: number; from: number; start: number; step: number; moved: boolean } | null>(null);
+  const motion = useRef({ position: 0, target: 0, frame: 0, lastInput: -Infinity });
+  const drag = useRef<{ id: number; x: number; y: number; from: number; start: number; step: number; moved: boolean; touch: boolean } | null>(null);
   const suppressClick = useRef(false);
   const hadFocus = useRef(false);
 
@@ -160,13 +169,18 @@ function Carousel({
     [count, paint, stop],
   );
 
-  const goTo = (target: number) => {
-    const state = motion.current;
-    clearTimeout(state.snap);
-    state.base = target - state.scrolled;
-    const moving = Math.abs(state.position - Math.round(state.position)) > 0.01;
-    tween(target, STEP_DURATION, moving ? easeOut : easeInOut);
-  };
+  const goTo = useCallback(
+    (target: number) => {
+      const state = motion.current;
+      state.lastInput = performance.now();
+      const moving = Math.abs(state.position - Math.round(state.position)) > 0.01;
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      if (moving) tween(target, touch ? TOUCH_STEP_DURATION : STEP_DURATION, easeOut);
+      else if (touch) tween(target, TOUCH_STEP_DURATION, easeCalm);
+      else tween(target, STEP_DURATION, easeInOut);
+    },
+    [tween],
+  );
 
   const move = (delta: number) => {
     if (canMove) goTo(Math.round(motion.current.target) + delta);
@@ -179,84 +193,102 @@ function Carousel({
     move(delta);
   };
 
-  // Page scroll turns the ring. Native scrolling is never blocked.
+  // One wheel gesture over the cards turns the ring by one card.
   useEffect(() => {
-    const root = rootRef.current;
-    const pin = pinRef.current;
-    if (!scrollDriven || !canMove || !root || !pin) return;
-    const state = motion.current;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const touch = window.matchMedia("(pointer: coarse)");
-    let range = 0;
-    let top = 0;
-    let last = 0;
+    const viewport = viewportRef.current;
+    if (!wheelDriven || !canMove || !viewport) return;
+    let lastEvent = -Infinity;
+    let lastStep = -Infinity;
+    let lastPageScroll = -Infinity;
+    let total = 0;
+    let consumed = false;
+    let passing = false;
+    let run = 0;
+    let runDirection = 0;
 
-    const measure = () => {
-      const rect = root.getBoundingClientRect();
-      if (range > 0) return clamp((top - rect.top) / range) * scrollSteps;
-      // Without pinning, the ring turns gently while it crosses the viewport.
-      return clamp((window.innerHeight * 0.25 - rect.top) / (window.innerHeight * 0.4)) * 2;
-    };
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey) return;
+      const now = performance.now();
+      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+      const amount = event.deltaMode === 1 ? delta * 16 : delta;
+      const over = viewport.contains(event.target as Node);
+      const fresh = now - lastEvent > WHEEL_QUIET;
+      lastEvent = now;
 
-    const layout = () => {
-      const available = window.innerHeight - stickyOffset;
-      const height = pin.offsetHeight;
-      const pinned = !touch.matches && !reduce.matches && height <= available;
-      range = pinned ? scrollSteps * SCROLL_PER_STEP : 0;
-      top = stickyOffset + Math.max(0, (available - height) / 2);
-      root.style.height = pinned ? `${height + range}px` : "";
-      pin.style.top = pinned ? `${top}px` : "";
-      root.dataset.pinned = String(pinned);
-      // Keep the current card when the geometry changes.
-      const scrolled = measure();
-      state.base += state.scrolled - scrolled;
-      state.scrolled = scrolled;
-    };
-
-    const follow = (now: number) => {
-      const dt = clamp(now - last, 0, 64);
-      last = now;
-      const diff = state.target - state.position;
-      if (Math.abs(diff) < 0.001) {
-        paint(state.target);
-        state.frame = 0;
+      if (fresh) {
+        total = 0;
+        consumed = false;
+        // A page scroll already under way carries on past the carousel.
+        passing = now - lastPageScroll < WHEEL_QUIET;
+        const direction = Math.sign(amount);
+        if (direction !== runDirection || now - lastStep > 4000) run = 0;
+        runDirection = direction;
+        // After one full turn in the same direction, the wheel scrolls the page again.
+        if (run >= count) {
+          passing = true;
+          run = 0;
+        }
+      }
+      if (!over || passing) {
+        lastPageScroll = now;
+        passing = true;
         return;
       }
-      paint(state.position + diff * (1 - Math.exp(-dt / 90)));
-      state.frame = requestAnimationFrame(follow);
+      event.preventDefault();
+      if (consumed || now - lastStep < WHEEL_COOLDOWN) {
+        consumed = true;
+        return;
+      }
+      total += amount;
+      if (Math.abs(total) < WHEEL_THRESHOLD) return;
+      consumed = true;
+      lastStep = now;
+      run += 1;
+      goTo(motion.current.target + Math.sign(total));
     };
 
-    const onScroll = () => {
-      if (reduce.matches) return;
-      const scrolled = measure();
-      if (scrolled === state.scrolled) return;
-      state.scrolled = scrolled;
-      if (drag.current?.moved) return;
-      state.target = state.base + scrolled;
-      setActive(wrap(Math.round(state.target), count));
-      stop();
-      last = performance.now();
-      state.frame = requestAnimationFrame(follow);
-      clearTimeout(state.snap);
-      state.snap = window.setTimeout(() => {
-        if (!drag.current?.moved) tween(Math.round(state.target), SNAP_DURATION, easeOut);
-      }, SNAP_DELAY);
-    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [wheelDriven, canMove, count, goTo]);
 
-    layout();
-    const observer = new ResizeObserver(layout);
-    observer.observe(pin);
-    window.addEventListener("resize", layout);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    reduce.addEventListener("change", layout);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!autoplay || !canMove || !root) return;
+    const state = motion.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    let lastStep = performance.now();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !visible) lastStep = performance.now();
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(pinRef.current ?? root);
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const busy = !visible || reduce.matches || document.hidden || drag.current || state.frame || root.querySelector("a:focus-visible");
+      if (busy) {
+        if (state.frame || drag.current) lastStep = Math.max(lastStep, now - 600);
+        return;
+      }
+      if (now - lastStep < autoplay || now - state.lastInput < AUTOPLAY_RESUME) return;
+      lastStep = now;
+      const target = Math.round(state.target) + 1;
+      tween(target, 900, easeCalm);
+    }, 250);
+    const pause = () => {
+      state.lastInput = performance.now();
+    };
+    const inputs = ["pointerdown", "touchstart", "wheel", "scroll", "keydown"] as const;
+    inputs.forEach((name) => window.addEventListener(name, pause, { passive: true, capture: true }));
     return () => {
       observer.disconnect();
-      clearTimeout(state.snap);
-      window.removeEventListener("resize", layout);
-      window.removeEventListener("scroll", onScroll);
-      reduce.removeEventListener("change", layout);
+      clearInterval(timer);
+      inputs.forEach((name) => window.removeEventListener(name, pause, { capture: true }));
     };
-  }, [scrollDriven, canMove, count, scrollSteps, stickyOffset, paint, stop, tween]);
+  }, [autoplay, canMove, tween]);
 
   // Keep keyboard focus inside the carousel when the focused link disappears.
   useEffect(() => {
@@ -287,6 +319,9 @@ function Carousel({
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     suppressClick.current = false;
     if (!canMove || !event.isPrimary || event.button !== 0) return;
+    const touch = event.pointerType !== "mouse";
+    // On touch, only the ring itself takes swipes; the text below just scrolls.
+    if (touch && !(event.target as Element).closest(`.${styles.viewport}`)) return;
     const width = cards.current[0]?.offsetWidth ?? 400;
     drag.current = {
       id: event.pointerId,
@@ -294,8 +329,9 @@ function Carousel({
       y: event.clientY,
       from: motion.current.position,
       start: Math.round(motion.current.target),
-      step: Math.max(130, width * 0.8),
+      step: touch ? Math.max(200, width) : Math.max(130, width * 0.8),
       moved: false,
+      touch,
     };
   };
 
@@ -304,18 +340,24 @@ function Carousel({
     if (!state || state.id !== event.pointerId) return;
     const dx = event.clientX - state.x;
     if (!state.moved) {
-      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - state.y)) return;
+      const dy = Math.abs(event.clientY - state.y);
+      if (state.touch) {
+        if (dy > 10 && dy >= Math.abs(dx)) {
+          drag.current = null;
+          return;
+        }
+        if (Math.abs(dx) < 16 || Math.abs(dx) < dy * 1.5) return;
+      } else if (Math.abs(dx) < 8 || Math.abs(dx) < dy) return;
       // Capture only once dragging starts, so a plain click still reaches the link.
       state.moved = true;
       state.from = motion.current.position;
       suppressClick.current = true;
       stop();
-      clearTimeout(motion.current.snap);
       event.currentTarget.setPointerCapture(event.pointerId);
       event.currentTarget.dataset.dragging = "true";
     }
     if (reducedMotion()) return;
-    const position = state.from - dx / state.step;
+    const position = dragPosition(state, dx);
     paint(position);
     setActive(wrap(Math.round(position), count));
   };
@@ -332,7 +374,8 @@ function Carousel({
     }
     const dx = event.clientX - state.x;
     let target = Math.round(state.from - dx / state.step);
-    if (target === state.start && Math.abs(dx) > 40) target += dx < 0 ? 1 : -1;
+    if (state.touch) target = state.start;
+    if (target === state.start && Math.abs(dx) > (state.touch ? 50 : 40)) target += dx < 0 ? 1 : -1;
     goTo(target);
   };
 
@@ -399,7 +442,7 @@ function Carousel({
           onDragStart={(event) => event.preventDefault()}
         >
           {/* The ring is decorative; the captions below carry the accessible content. */}
-          <div className={styles.viewport} aria-hidden="true">
+          <div ref={viewportRef} className={styles.viewport} aria-hidden="true">
             <ul ref={ringRef} className={styles.ring} style={{ transform: ringTransform(0, slots) }}>
               {Array.from({ length: slots }, (_, slot) => {
                 const item = items[slot % count];
@@ -414,7 +457,10 @@ function Carousel({
                     style={{ transform: style.transform, "--c3-dim": style.dim, "--c3-title": style.title } as CSSProperties}
                     onClick={() => {
                       const delta = Math.round(offsetOf(slot, Math.round(motion.current.target), slots));
-                      if (delta) move(delta);
+                      const touch = window.matchMedia("(pointer: coarse)").matches;
+                      // Tapping the front card, or a distant one on touch, keeps the selection.
+                      if (delta && !(touch && Math.abs(delta) > 1)) move(delta);
+                      else if (canMove) goTo(Math.round(motion.current.target));
                     }}
                   >
                     <div className={styles.card}>
