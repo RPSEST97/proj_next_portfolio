@@ -99,6 +99,7 @@ export const draft: DraftContent = {
       description:
         "MSc UX exploration of AI music and visuals for well-being. Survey of 26 young adults.",
       filter: "ux",
+      href: "https://youtu.be/zdcPcpfoIrw",
       image: {
         src: "/images/work/aura.webp",
         alt: "Three views of the Aura portable music player",
@@ -188,9 +189,11 @@ export const draft: DraftContent = {
       alt: "Raphatsak in a graduation gown, holding his cap in front of a statue outside the Guildhall",
     },
   ],
-  contactPhoto: {
-    src: "/images/photos/stadium.webp",
-    alt: "Raphatsak standing with arms crossed beside the pitch in a football stadium",
+  // Pin on the middle of Din Daeng district, with no specific address.
+  contactMap: {
+    embedUrl: "https://www.google.com/maps?q=13.7781,100.5592&z=14&hl=en&output=embed",
+    label: "Din Daeng, Bangkok 10400",
+    title: "Map of Din Daeng, Bangkok 10400",
   },
   bangkokTitle: ["Based in Bangkok.", "Open to Thailand and remote roles."],
   bangkokTh: "อยู่ที่กรุงเทพ พร้อมงานในประเทศไทยและงานรีโมต",

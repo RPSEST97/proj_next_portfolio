@@ -167,7 +167,7 @@ export function HeroPortrait({ still, alt, video }: Props) {
     // The inline script below may mark this wrapper and the video before hydration.
     <div className="hero-portrait" ref={wrapRef} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={still} alt={alt} width={1040} height={896} fetchPriority="high" />
+      <img src={still} alt={alt} width={832} height={716} fetchPriority="high" />
       {video ? (
         <>
           <video

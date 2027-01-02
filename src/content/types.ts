@@ -101,7 +101,7 @@ export type DraftContent = {
   aboutEn: string;
   aboutBioTh: string;
   aboutPhotos: Photo[];
-  contactPhoto: Photo;
+  contactMap: { embedUrl: string; label: string; title: string };
   bangkokTitle: string[];
   bangkokTh: string;
   coversLabel: string;

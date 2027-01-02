@@ -1,6 +1,5 @@
 "use client";
 
-import { FramedPhoto } from "@/components/framed-photo";
 import { useLanguage } from "@/components/providers/language-provider";
 
 export function ContactSection() {
@@ -8,7 +7,7 @@ export function ContactSection() {
 
   return (
     <section className="porcelain" id="contact">
-      <div className="site-shell split-grid grid items-center gap-10 py-14 md:grid-cols-[1.4fr_0.6fr] md:py-16">
+      <div className="site-shell split-grid grid items-center gap-10 py-14 md:grid-cols-[1.1fr_0.9fr] md:py-16">
         <div>
           {showEn ? <h2 className="section-title">{content.contactTitle}</h2> : null}
           {showTh ? (
@@ -27,7 +26,16 @@ export function ContactSection() {
             </p>
           ) : null}
         </div>
-        <FramedPhoto photo={content.contactPhoto} />
+        <figure className="framed-photo contact-map">
+          <iframe
+            src={content.contactMap.embedUrl}
+            title={content.contactMap.title}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <figcaption>{content.contactMap.label}</figcaption>
+        </figure>
       </div>
     </section>
   );

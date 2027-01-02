@@ -138,7 +138,7 @@ html:not(.dark) .hero-shell {
 }
 
 .hero-shell {
-  --wordmark-w: max(min(96vw, 1500px, 130svh), min(96vw, 560px));
+  --wordmark-w: max(min(96vw, 1500px, 125svh), min(96vw, 560px));
 }
 
 .hero-name {
@@ -162,13 +162,13 @@ html:not(.dark) .hero-shell {
   position: relative;
   z-index: 1;
   /* The head overlaps the lower part of the wordmark, as in the design. */
-  margin-top: calc(var(--wordmark-w) * -0.11);
+  margin-top: calc(var(--wordmark-w) * -0.15);
 }
 
 .hero-portrait {
   position: relative;
   z-index: 1;
-  width: min(640px, 70vw, max(420px, 62svh));
+  width: min(760px, 84vw, max(460px, 72svh));
   margin-inline: auto;
   /* On the wrapper so the still, video, and canvas share one grade. */
   filter: brightness(0.97) saturate(0.95) drop-shadow(0 0 10px rgb(255 255 255 / 0.7)) drop-shadow(0 10px 24px rgb(22 52 92 / 0.14));
@@ -606,10 +606,31 @@ html:not(.dark) .hero-line {
   outline-color: #1e2228;
 }
 
-.split-grid .framed-photo {
+.contact-map {
   width: 100%;
-  max-width: 22rem;
-  justify-self: end;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 26vw, 22rem);
+  border: 0;
+  outline: 1px solid var(--f-line);
+  background: #e6eef8;
+  filter: saturate(0.7);
+}
+
+.contact-map figcaption {
+  padding: 0.6rem 0.25rem 0.15rem;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--f-ink);
+}
+
+.dark .contact-map iframe {
+  background: #1e2228;
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.6) brightness(0.95);
 }
 
 @media (max-width: 860px) {
@@ -747,10 +768,8 @@ html:not(.dark) .hero-line {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .split-grid .framed-photo {
-    width: 100%;
-    max-width: 22rem;
-    margin-inline: auto;
+  .contact-map iframe {
+    height: 18rem;
   }
 }
 
@@ -760,12 +779,12 @@ html:not(.dark) .hero-line {
   }
 
   .hero-stage {
-    margin-top: calc(var(--wordmark-w) * -0.1);
+    margin-top: calc(var(--wordmark-w) * -0.12);
   }
 
   .hero-portrait {
-    width: 100vw;
-    max-width: 30rem;
+    width: min(115vw, 34rem);
+    margin-inline: calc((100% - min(115vw, 34rem)) / 2);
   }
 
   .hero-line {
