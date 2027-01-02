@@ -63,7 +63,7 @@ export function ExperienceSection() {
               </p>
             ) : null}
           </div>
-          <div className="navy-block">House of Dev</div>
+          <div className="navy-block max-md:order-first">House of Dev</div>
         </div>
       </section>
 
@@ -82,7 +82,7 @@ export function ExperienceSection() {
               <div key={row.name} className="experience-row">
                 <h3 className="font-semibold">{row.name}</h3>
                 <p className="text-sm leading-6 text-[var(--muted)]">{row.detail}</p>
-                <p className="text-sm text-[#2f5f9a]">{row.years}</p>
+                <p className="text-sm text-[#2f5f9a] dark:text-[#9eb6d8]">{row.years}</p>
               </div>
             ))}
           </div>

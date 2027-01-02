@@ -39,7 +39,7 @@ export function AboutSection() {
               {content.aboutTh}
             </p>
           ) : null}
-          <p className="mt-4 text-xs tracking-[0.16em] text-[#2f5f9a]">
+          <p className="mt-4 text-xs tracking-[0.16em] text-[#2f5f9a] dark:text-[#9eb6d8]">
             {content.aboutMeta}
           </p>
           {showEn ? (
@@ -56,7 +56,7 @@ export function AboutSection() {
       </section>
 
       <section className="navy-band">
-        <div className="site-shell grid items-center gap-10 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-16">
+        <div className="site-shell split-grid grid items-center gap-10 py-14 md:grid-cols-[1.3fr_0.7fr] md:py-16">
           <div>
             {showEn
               ? content.bangkokTitle.map((line) => (
@@ -76,7 +76,7 @@ export function AboutSection() {
       </section>
 
       <section className="porcelain">
-        <div className="site-shell grid gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
+        <div className="site-shell split-grid grid gap-10 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-16">
           <div>
             <p className="cover-label">
               {content.coversLabel}

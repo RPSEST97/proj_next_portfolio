@@ -30,7 +30,7 @@ export function ThemeToggle({
       type="button"
       className={
         variant === "header"
-          ? "rounded-full border border-current px-3 py-1 text-[0.72rem] tracking-[0.14em]"
+          ? "rounded-full border border-current px-2.5 py-1 text-[0.72rem] tracking-[0.06em] sm:px-3 sm:tracking-[0.14em]"
           : undefined
       }
       aria-label={isDark ? content.switchToLight : content.switchToDark}

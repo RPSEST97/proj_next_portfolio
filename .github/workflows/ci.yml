@@ -27,10 +27,4 @@ jobs:
         run: pnpm lint
 
       - name: Build
-        run: |
-          set -o pipefail
-          if pnpm build 2>&1 | tee build.log; then exit 0; fi
-          # Google Fonts occasionally returns URLs this Next.js version can't parse.
-          grep -q 'An error occurred in `next/font`' build.log || exit 1
-          rm -rf .next
-          pnpm build
+        run: pnpm build

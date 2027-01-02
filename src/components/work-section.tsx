@@ -44,7 +44,7 @@ export function WorkSection() {
             <article key={project.id} className="work-card">
               <div className={`work-face ${project.tone}`}>{project.title}</div>
               <div className="work-body">
-                <div className="flex items-baseline justify-between gap-3 text-sm">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
                   <h3>{project.title}</h3>
                   <p className="text-[var(--muted)]">{project.meta}</p>
                 </div>

@@ -31,4 +31,5 @@ Static bilingual portfolio sample. Porcelain theme, December 2026.
 - `src/components/` — page sections, header, and footer
 - `src/components/providers/` — theme and language state
 - `src/app/` — Next.js layout, page, and styles
-- `public/images/` — portrait and porcelain pattern
+- `src/app/fonts/` — self-hosted fonts
+- `public/images/` — portrait and porcelain backgrounds

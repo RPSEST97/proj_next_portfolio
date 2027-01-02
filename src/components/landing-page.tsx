@@ -20,6 +20,7 @@ export function LandingPage() {
       >
         {content.skipToContent}
       </a>
+      <div className="page-backdrop" aria-hidden="true" />
       <main id="main">
         <HeroSection />
         <ProcessSection />
