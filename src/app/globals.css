@@ -1181,7 +1181,8 @@ html:has(.menu-overlay[open]) {
   --p-cobalt: var(--w-accent);
   --p-soft: #d6e5f5;
   position: relative;
-  overflow: hidden;
+  /* clip keeps the carousel's sticky range working. */
+  overflow: clip;
   border-block: 5px double var(--w-line);
   background: var(--w-bg);
   color: var(--foreground);

@@ -27,17 +27,23 @@
   --c3-gold: #a8844a;
   --c3-frame: #ffffff;
   --c3-face: #d6e5f5;
-  --c3-dim-color: #e9eff7;
+  --c3-dim-color: #dfe8f3;
   --c3-veil: 250 252 255;
   --c3-on: #ffffff;
   --c3-shadow: 0 24px 50px -18px rgb(18 53 107 / 0.4);
 
   /* Geometry */
-  --c3-w: min(42cqw, 600px);
-  --c3-spread: 1;
+  --c3-w: clamp(280px, min(34cqw, calc((100svh - 460px) * 1.6)), 580px);
+  --c3-h: calc(var(--c3-w) * 0.625);
+  --c3-r: calc(var(--c3-w) * var(--c3-radius) * var(--c3-spacing, 1));
+  --c3-title-size: clamp(1.5rem, calc(var(--c3-w) * 0.075), 2.4rem);
+  --c3-title-gap: 1.1rem;
+  --c3-lift: calc(var(--c3-w) * 0.05);
 
+  position: relative;
   container-type: inline-size;
   width: 100%;
+  margin-top: 1rem;
   overflow: clip;
   color: var(--c3-text);
   text-shadow: none;
@@ -51,14 +57,28 @@
   --c3-gold: #c9ab76;
   --c3-frame: #262b33;
   --c3-face: #3a4350;
-  --c3-dim-color: #14171c;
+  --c3-dim-color: #1b1f26;
   --c3-veil: 18 21 26;
   --c3-on: #14181e;
   --c3-shadow: 0 24px 50px -16px rgb(0 0 0 / 0.7);
 }
 
-:global(.dark) .captions {
+:global(.dark) .captions,
+:global(.dark) .title {
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.9), 0 0 14px rgb(0 0 0 / 0.7);
+}
+
+:global(.dark) .captions {
+  position: relative;
+}
+
+:global(.dark) .captions::before {
+  content: "";
+  position: absolute;
+  inset: -1.5rem -4rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(var(--c3-veil) / 0.6), transparent);
+  pointer-events: none;
 }
 
 :global(.dark) .action {
@@ -70,13 +90,19 @@
   text-align: center;
 }
 
+.pin {
+  padding-block: 0.75rem;
+}
+
+.root[data-pinned="true"] .pin {
+  position: sticky;
+}
+
 .stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  margin-block: 2rem 1.5rem;
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
   user-select: none;
@@ -98,31 +124,39 @@
 .viewport {
   position: relative;
   align-self: stretch;
-  height: calc(var(--c3-w) * 0.625);
+  height: calc(var(--c3-lift) + var(--c3-h) + var(--c3-title-gap) + var(--c3-title-size) * 1.2);
+  perspective: calc(var(--c3-w) * 3);
+  perspective-origin: 50% calc(var(--c3-lift) + var(--c3-h) * 0.12);
 }
 
-.track {
+.ring {
   position: absolute;
-  z-index: 0;
-  inset: 0;
-  margin: 0;
+  top: var(--c3-lift);
+  left: 50%;
+  width: var(--c3-w);
+  height: var(--c3-h);
+  margin: 0 0 0 calc(var(--c3-w) / -2);
   padding: 0;
   list-style: none;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.slot {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--c3-w);
   height: 100%;
-  padding: 0.6rem;
+  padding: 0.5rem;
   border: 1px solid var(--c3-line);
   outline: 1px solid var(--c3-line);
   outline-offset: -5px;
   background: var(--c3-frame);
   box-shadow: var(--c3-shadow);
-  cursor: pointer;
 }
 
 .face {
@@ -147,12 +181,29 @@
   opacity: var(--c3-dim, 0);
 }
 
+.title {
+  position: absolute;
+  top: calc(100% + var(--c3-title-gap));
+  left: -15%;
+  right: -15%;
+  color: var(--c3-ink);
+  font-family: var(--c3-title-font);
+  font-size: var(--c3-title-size);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: var(--c3-title, 1);
+  backface-visibility: hidden;
+}
+
 /* Every caption shares one grid cell, so the tallest one fixes the height. */
 .captions {
   display: grid;
   justify-items: center;
-  align-items: start;
-  width: min(44rem, calc(100% - 2.5rem));
+  width: min(50rem, calc(100% - 2.5rem));
   text-align: center;
 }
 
@@ -162,31 +213,22 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  height: 100%;
 }
 
 .caption[data-active="false"] {
   visibility: hidden;
 }
 
-.title {
-  color: var(--c3-ink);
-  font-family: var(--c3-title-font);
-  font-size: clamp(1.8rem, 3.4cqw, 2.9rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.06em;
-  margin-right: -0.06em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
+.caption[data-active="false"] .subtitle {
+  opacity: 0;
+  transform: translateY(8px);
 }
 
 .rule {
   position: relative;
   width: 7rem;
   height: 1px;
-  margin-block: 0.75rem 0.65rem;
+  margin-block: 0.7rem;
   background: linear-gradient(90deg, transparent, var(--c3-gold) 25% 75%, transparent);
 }
 
@@ -203,13 +245,14 @@
 }
 
 .subtitle {
-  max-width: 36rem;
-  padding-bottom: 1.25rem;
+  max-width: 50rem;
+  margin-bottom: auto;
+  padding-bottom: 1.1rem;
   font-family: var(--c3-body-font);
-  font-size: clamp(1.15rem, 1.8cqw, 1.35rem);
+  font-size: clamp(1rem, calc(1.8cqw - 2px), 1.2rem);
   font-style: italic;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.4;
   text-wrap: balance;
   font-variant-numeric: lining-nums;
 }
@@ -261,7 +304,7 @@
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
-  padding-bottom: 0.5rem;
+  margin-top: 1.1rem;
 }
 
 .arrow {
@@ -308,42 +351,49 @@
   .arrow {
     transition: background-color 0.2s ease, color 0.2s ease !important;
   }
+
+  .caption[data-active="true"] .subtitle {
+    transition: opacity 0.4s ease 0.08s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s !important;
+  }
 }
 
 @media (max-width: 1100px) {
   .root {
-    --c3-w: min(62cqw, 560px);
+    --c3-w: clamp(260px, min(44cqw, calc((100svh - 460px) * 1.6)), 480px);
   }
 }
 
 @media (max-width: 640px) {
   .root {
-    --c3-w: 88cqw;
-    --c3-spread: 0.85;
+    --c3-w: 60cqw;
+    --c3-spacing: 0.93;
+    --c3-lift: calc(var(--c3-w) * 0.06);
+    --c3-title-size: 1.6rem;
+    --c3-title-gap: 0.9rem;
   }
 
-  .stage {
-    gap: 1.5rem;
-    margin-block: 1.5rem;
+  .pin {
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .viewport {
+    perspective: calc(var(--c3-w) * 2.4);
   }
 
   .card {
-    padding: 0.45rem;
-  }
-
-  .title {
-    font-size: 1.7rem;
-  }
-
-  .rule {
-    margin-block: 0.5rem 0.45rem;
+    padding: 0.4rem;
   }
 
   .subtitle {
+    font-size: 1rem;
     padding-bottom: 1rem;
   }
 
   .controls {
     gap: 0.75rem;
   }
+}
+
+.stage[data-movable="false"] {
+  --c3-lift: 0px;
 }

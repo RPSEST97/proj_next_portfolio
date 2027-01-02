@@ -57,6 +57,7 @@ export function WorkSection() {
       <Carousel3D
         items={items}
         label={content.workTitle}
+        stickyOffset={76}
         previousLabel="Previous project"
         nextLabel="Next project"
         emptyLabel="No projects in this category yet."
