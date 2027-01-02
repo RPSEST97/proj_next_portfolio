@@ -1,6 +1,5 @@
 "use client";
 
-import { Header } from "@/components/header";
 import { HeroPortrait } from "@/components/hero-portrait";
 import { useLanguage } from "@/components/providers/language-provider";
 
@@ -10,7 +9,6 @@ export function HeroSection() {
   return (
     <>
       <section className="hero-shell" id="top">
-        <Header />
         <h1 className="hero-name">{content.heroName}</h1>
         <div className="hero-stage">
           <HeroPortrait
